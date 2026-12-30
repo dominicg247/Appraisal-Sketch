@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<!--
+  Appraisal Sketch
+  Copyright (c) 2026 Sorenson Appraisal Service. All rights reserved.
+  No part of this software may be copied, modified, distributed or sold without written permission.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appraisal Sketch</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="copyright" content="© 2026 Sorenson Appraisal Service. All rights reserved.">
+<meta name="claude:search" content="A floor-plan sketcher for residential appraisals: black walls on blue graph paper, drawn by typing direction-and-distance vectors or clicking corners, with room labels and door, window and garage-door symbols. It calculates gross living area, basement, garage, porch and deck areas with a breakdown of the area calculations, and exports a sketch addendum image. Similar to RapidSketch, Apex or the sketch tools in appraisal form software.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a modern drafting app — calm chrome, the drawing does the talking.
+   IDEA: a clean architect's floor plan on blue graph paper, tools docked around it like a design app.
+   PICTURE: the live plan fills the window: black walls, small wall dimensions, room labels, door arcs.
+   COLOUR and TYPE: white paper, lavender-blue grid, ink walls, one drafting-blue accent; Inter, Plex Condensed for dimensions.
+   LAYOUT: top bar, slim tool rail left, plan centre, tabbed dock right, status bar below; stacks under 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0d0f12);--paper:light-dark(#fff,#15181c);--ink:light-dark(#16191e,#e8eaee);--wall:light-dark(#111418,#eceef2);--mut:light-dark(#646b77,#9aa2ae);--line:light-dark(#e2e5ea,#272c33);--acc:light-dark(#2160e0,#7aa7ff);--accs:light-dark(#e8effd,#1a2742);--g1:light-dark(#eceefb,#1a1e26);--g2:light-dark(#d9ddf5,#262c39);
+--gla-f:light-dark(#dce8fc,#1b2c4b);--non-f:light-dark(#ebe4fb,#2a2342);--bs-f:light-dark(#eee9e0,#28251f);--bf-f:light-dark(#f6e8cf,#372c1c);--gar-f:light-dark(#e9eaed,#23262b);--out-f:light-dark(#e1f2ef,#18302d);--sub-f:light-dark(#fde6e1,#3a1d18);--sub-s:light-dark(#cc4128,#ff8a73)}
+:root{--f-gla1:light-dark(#d3e6fc,#1d3a63);--f-gla2:light-dark(#bcd7f8,#22487a);--f-gla3:light-dark(#a7c9f3,#2a5590);--f-non:light-dark(#e2ecf8,#1c2b40);--f-bsmt:light-dark(#d6d8f5,#2a2c55);--f-bfin:light-dark(#b8bdef,#363b75);--f-opn:light-dark(#fbe1db,#3a1d18);--f-gar:light-dark(#e3e7ee,#23272e);--f-cpt:light-dark(#e9ecf1,#202329);--f-por:light-dark(#e4eef3,#1d2a30);--f-dek:light-dark(#e4eef3,#1d2a30);--f-pat:light-dark(#eaf1f4,#1b2428);--f-oth:light-dark(#e8ebf0,#21242a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template:"top top top" 52px "rail stage dock" minmax(0,1fr) "bar bar bar" auto/56px minmax(0,1fr) 340px;height:100vh;min-height:560px}
+.top{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.logo{width:28px;height:28px;border-radius:7px;background:var(--acc);display:grid;place-items:center;flex:none}
+.top h1{font-size:15px;font-weight:600;margin:0}
+.top .addr{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}
+.sp{flex:1}
+.dirty{font-size:12px;font-weight:600;color:light-dark(#9a5b00,#ffb44d);background:light-dark(#fff4e0,#3a2a10);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.b{min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--paper);border-radius:8px;cursor:pointer;font-weight:500;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.b:hover{background:var(--bg)}.b.pri{background:var(--acc);border-color:var(--acc);color:#fff}.b.pri:hover{filter:brightness(1.08)}
+.b:disabled{opacity:.45;cursor:default}
+.rail{grid-area:rail;background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0}
+.ib{width:40px;height:40px;border:0;border-radius:9px;background:none;cursor:pointer;display:grid;place-items:center;color:var(--mut)}
+.ib:hover{background:var(--bg);color:var(--ink)}.ib.on{background:var(--accs);color:var(--acc)}
+.ib:disabled{opacity:.35}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail hr{width:24px;border:0;border-top:1px solid var(--line);margin:6px 0}
+.stage{grid-area:stage;position:relative;background:var(--paper);overflow:hidden;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.cmd{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;width:min(640px,calc(100% - 24px));display:flex;gap:6px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:5px 5px 5px 12px;box-shadow:0 8px 28px rgba(15,20,40,.12)}
+.cmd svg{width:16px;height:16px;stroke:var(--mut);fill:none;stroke-width:2;flex:none}
+.cmd input{flex:1;min-height:38px;border:0;background:transparent;font:500 16px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.02em}
+.cmd input:focus{outline:none}
+.pages{position:absolute;left:12px;top:12px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 200px)}
+.pages button{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);cursor:pointer;font-size:13px;font-weight:500;color:var(--mut)}
+.pages button.on{color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.pages .x{padding:0 9px}
+.zoom{position:absolute;right:12px;top:12px;display:flex;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.zoom button{border:0;background:none;min-width:38px;height:34px;cursor:pointer;font-weight:600}.zoom span{display:grid;place-items:center;min-width:52px;font-size:12px;color:var(--mut);border-inline:1px solid var(--line)}
+.dock{grid-area:dock;background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 8px;flex:none}
+.tabs button{flex:1;border:0;background:none;padding:12px 4px 10px;cursor:pointer;font-weight:500;color:var(--mut);border-bottom:2px solid transparent;font-size:13px}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.pane{overflow:auto;flex:1;min-height:0}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec h2{font-size:12px;margin:0 0 10px;font-weight:600;color:var(--mut);display:flex;gap:8px;align-items:center}
+.sec h2 small{margin-left:auto;font-weight:500;color:var(--ink)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.row>label{font-size:12.5px;color:var(--mut);width:62px;flex:none}
+.f{flex:1;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 9px;font-size:16px}
+textarea.f{padding:8px 9px;min-height:60px;font:500 15px "IBM Plex Sans Condensed",sans-serif;resize:vertical}
+.sel{background:var(--accs);border-bottom:1px solid var(--line)}
+.sel .sec{border:0}
+.list{display:grid;gap:4px}
+.it{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);cursor:pointer;min-height:44px;text-align:left;width:100%}
+.it:hover{border-color:var(--mut)}.it.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.it .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .t{font-size:12px;color:var(--mut)}
+.it .eye{border:0;background:none;cursor:pointer;color:var(--mut);font-size:12px;padding:4px}
+.sw{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--wall);flex:none}
+.pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pal button{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-size:13px;padding:6px 8px;text-align:left;display:flex;align-items:center;gap:8px}
+.pal button:hover{border-color:var(--mut)}.pal button.on{border-color:var(--acc);background:var(--accs)}
+.pal svg{width:44px;height:26px;flex:none}
+.pal.sym{grid-template-columns:1fr}
+.mi{display:flex;gap:4px}.mi>button:first-child{flex:1;min-width:0}.pal .rm{flex:none;min-width:32px;padding:0 6px;justify-content:center;color:var(--mut);font-size:12.5px}
+.grp{display:flex;gap:4px;flex-wrap:wrap}.grp .b.on{background:var(--accs);border-color:var(--acc);color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:6px 2px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:500;color:var(--mut);font-size:12px}
+tr.tot td{font-weight:700;font-size:16px;border-bottom:2px solid var(--ink)}
+tr.sub td:first-child{padding-left:14px;color:var(--mut)}
+.calc td{font:500 13px "IBM Plex Sans Condensed",sans-serif}
+.note{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.note b{color:var(--ink);font-family:"IBM Plex Sans Condensed",sans-serif}
+.warn{color:var(--sub-s);font-size:13px;margin:4px 0 0}
+details summary{cursor:pointer;font-weight:600;font-size:12px;color:var(--mut);min-height:24px}
+.bar{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 12px;background:var(--paper);border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.bar .hint{flex:1 1 300px;color:var(--ink)}.bar .hint b{font-weight:600}
+.bar label{display:flex;align-items:center;gap:6px}
+.bar .copy{flex-basis:100%;font-size:11.5px;color:var(--mut);text-align:right}
+.bar select{border:1px solid var(--line);border-radius:6px;background:var(--paper);min-height:30px;padding:0 6px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:9px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:8;padding:16px}
+.modal.show{display:flex}.modal>div{background:var(--paper);border-radius:12px;padding:16px;max-width:900px;max-height:92vh;overflow:auto}
+.modal img{max-width:100%;border:1px solid var(--line)}
+@media(max-width:900px){.app{grid-template:"top" auto "rail" auto "stage" 62vh "bar" auto "dock" auto/minmax(0,1fr);height:auto}
+ .top{flex-wrap:wrap;padding:8px 12px}.top .addr{display:none}.rail{flex-direction:row;justify-content:center;border-right:0;border-bottom:1px solid var(--line);padding:4px}.rail hr{width:1px;height:24px;border:0;border-left:1px solid var(--line);margin:0 4px}.dock{border-left:0}.pane{overflow:visible}}
+</style>
+<div class="app">
+<header class="top">
+  <div class="logo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 2h8v4h4v8H2z"/></svg></div>
+  <h1>Appraisal Sketch</h1><span class="dirty" id="dirty" hidden title="Changes since you last used Save file">Unsaved changes</span><span class="addr" id="addrTop"></span>
+  <span class="sp"></span>
+  <button class="b" id="bLast" hidden>Reopen last sketch</button>
+  <button class="b" id="bNew">New</button>
+  <button class="b" id="bOpen">Open</button>
+  <button class="b" id="bSave">Save file</button>
+  <button class="b" id="bPng">PNG</button>
+  <button class="b pri" id="bPdf">Export PDF</button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+</header>
+
+<nav class="rail" aria-label="Tools">
+  <button class="ib on" id="tSel" title="Select and move (V)" aria-label="Select"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></button>
+  <button class="ib" id="tDraw" title="Wall tool — draw an area (W)" aria-label="Wall tool"><svg viewBox="0 0 24 24"><path d="M4 20V6h8v5h8v9z"/><circle cx="4" cy="6" r="1.6" fill="currentColor"/><circle cx="12" cy="6" r="1.6" fill="currentColor"/></svg></button>
+  <button class="ib" id="tLab" title="Room label (L)" aria-label="Label tool"><svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M8 19h8"/></svg></button>
+  <button class="ib" id="tSym" title="Doors and windows (S)" aria-label="Symbol tool"><svg viewBox="0 0 24 24"><path d="M3 20h4M17 20h4M7 20V8"/><path d="M7 8a12 12 0 0 1 10 12"/></svg></button>
+  <hr>
+  <button class="ib" id="bUndo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button class="ib" id="bRedo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button class="ib" id="bFit" title="Fit to window (F) · C centers without zooming" aria-label="Fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</nav>
+
+<main class="stage" id="stage">
+  <svg id="cv" aria-label="Sketch canvas"></svg>
+  <div class="pages" id="pages" role="tablist" aria-label="Pages"></div>
+  <div class="zoom"><button id="zOut" aria-label="Zoom out">−</button><span id="zPct">100%</span><button id="zIn" aria-label="Zoom in">+</button></div>
+  <form class="cmd" id="cmdF" autocomplete="off">
+    <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    <input id="cmd" placeholder="Vectors: R40 D12 R10 D18 L50 U30" aria-label="Vector entry" spellcheck="false">
+    <button class="b pri" type="submit">Draw</button>
+  </form>
+</main>
+
+<aside class="dock">
+  <div class="sel" id="selBox" hidden>
+    <section class="sec" id="selArea" hidden>
+      <h2>Area <small id="selInfo"></small></h2>
+      <div class="row"><label for="sName">Name</label><input class="f" id="sName"></div>
+      <div class="row"><label for="sType">Type</label><select class="f" id="sType"></select></div>
+      <div class="row" id="sPgRow"><label for="sPg">Page</label><select class="f" id="sPg"></select></div>
+      <div class="row"><label for="sVec">Vectors</label><textarea class="f" id="sVec" spellcheck="false"></textarea></div>
+      <div class="row"><button class="b" id="sApply">Apply vectors</button><button class="b" id="sDup">Duplicate</button><button class="b" id="sRot">Rotate</button><button class="b" id="sFlip">Flip</button><button class="b" id="sDel">Delete</button></div>
+      <p class="warn" id="sWarn"></p>
+    </section>
+    <section class="sec" id="selLab" hidden>
+      <h2>Label</h2>
+      <div class="row"><label for="lTxt">Text</label><textarea class="f" id="lTxt" style="min-height:44px"></textarea></div>
+      <div class="row"><label for="lSize">Size</label><select class="f" id="lSize"><option value="0.85">Small</option><option value="1">Medium</option><option value="1.35">Large</option></select><button class="b" id="lRot">Rotate</button><button class="b" id="lDel">Delete</button></div>
+    </section>
+    <section class="sec" id="selWall" hidden>
+      <h2>Wall <small id="wInfo"></small></h2>
+      <div class="row"><label for="wL">Length</label><input class="f" id="wL" inputmode="decimal" style="max-width:110px"><button class="b pri" id="wApply">Apply</button><button class="b" id="wDel" title="Removes this wall and reopens the area for drawing (Delete key)">Delete wall</button></div>
+      <div class="row"><label for="wC">Curve</label><input class="f" id="wC" inputmode="decimal" style="max-width:110px" aria-describedby="wCn"><button class="b" id="wCApply">Apply</button><button class="b" id="wStr">Straighten</button></div>
+      <p class="note" id="wCn" style="margin-top:-4px">Bulge in feet at the middle of the wall: positive bows out, negative bows in. Or drag the selected wall, or scroll the mouse wheel over it.</p>
+      <div class="row"><label for="wKeep">Keep</label><select class="f" id="wKeep"><option value="start">Start corner (far end moves)</option><option value="end">End corner (start moves)</option></select></div>
+      <p class="note">Walls past the moving end shift with it, so the area stays closed and square. Type 20.5 or 20'6 and press Enter. The arrow on the plan shows the wall's direction.</p>
+      <p class="warn" id="wWarn"></p>
+    </section>
+    <section class="sec" id="selWalls" hidden>
+      <h2>Walls <small id="wsInfo"></small></h2>
+      <p class="note">Shift+click walls to add or remove them. Moving them stretches the walls next to them, so the area grows or shrinks and stays closed.</p>
+    </section>
+    <section class="sec" id="selMove" hidden>
+      <h2 id="mvH">Move wall</h2>
+      <div class="row"><label for="mvD">Distance</label><input class="f" id="mvD" inputmode="decimal" style="max-width:90px" placeholder="ft"><button class="b" data-mv="0,-1" aria-label="Move up">↑</button><button class="b" data-mv="0,1" aria-label="Move down">↓</button><button class="b" data-mv="-1,0" aria-label="Move left">←</button><button class="b" data-mv="1,0" aria-label="Move right">→</button></div>
+      <p class="note">Or type the distance on the keyboard and press an arrow key. An arrow key alone nudges by your Precision setting (Shift+arrow moves 10×). Shift+click more walls to move several at once.</p>
+    </section>
+    <section class="sec" id="selSym" hidden>
+      <h2>Symbol <small id="symName"></small></h2>
+      <div class="row"><label for="yW">Width</label><input class="f" id="yW" inputmode="decimal" style="max-width:90px"><button class="b" id="ySide">Flip swing</button><button class="b" id="yHinge">Flip hinge</button><button class="b" id="yDel">Delete</button></div>
+      <div class="row" id="yPre"></div>
+      <div class="row" id="yLibRow"><input class="f" id="yName" placeholder="Name, e.g. Door 2'8&quot; left"><button class="b" id="ySaveLib">Save to my symbols</button></div>
+    </section>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="areas">Areas</button><button data-tab="labels">Labels</button><button data-tab="symbols">Symbols</button><button data-tab="report">Report</button>
+  </div>
+  <div class="pane" id="p-areas">
+    <section class="sec">
+      <h2>New area</h2>
+      <div class="row"><label for="nType">Type</label><select class="f" id="nType"></select></div>
+      <div class="row"><label for="nName">Name</label><input class="f" id="nName" placeholder="Uses the type if blank"></div>
+      <p class="note">Type vectors in the bar under the plan, or pick the wall tool and click corners. U D L R (or N S E W) with feet: <b>12.5</b> or <b>12'6</b>; diagonals combine two, <b>R8U6</b>. Click a corner of an existing area first to start from it.</p>
+    </section>
+    <section class="sec"><h2>Areas <small id="aCount"></small></h2><div class="list" id="alist"></div></section>
+    <section class="sec">
+      <h2>Area summary <small>ANSI Z765 · whole sf</small></h2>
+      <table><tbody id="sum"></tbody></table>
+      <div class="row" style="margin-top:10px"><button class="b" id="bCopy">Copy summary</button></div>
+      <p class="note" id="sample"></p>
+    </section>
+    <section class="sec"><details><summary>Area calculations</summary>
+      <table class="calc"><thead><tr><th>Piece</th><th class="num">Calculation</th><th class="num">Sq ft</th></tr></thead><tbody id="calc"></tbody></table></details></section>
+  </div>
+  <div class="pane" id="p-labels" hidden>
+    <section class="sec"><h2>Room labels <small id="labCount"></small></h2>
+      <div class="row"><input class="f" id="custom" placeholder="New label, e.g. Sunroom" style="flex-basis:100%"></div>
+      <div class="row"><button class="b pri" id="bKeepLab">Save to list</button><button class="b" id="bCustom">Place once</button></div>
+      <div class="pal" id="labPal"></div>
+      <p class="note">Labels are in A–Z order. Ones you saved have a × (click it twice to remove). Pick a label, then click inside the plan to drop it; drag to move, R turns it sideways.</p></section>
+  </div>
+  <div class="pane" id="p-symbols" hidden>
+    <section class="sec"><h2>My symbols</h2><div class="row"><button class="b pri" id="bDrawSym">Draw a new symbol</button></div><div class="pal sym" id="mySymPal"></div><p class="note" id="mySymNote"></p></section>
+    <section class="sec"><h2>Doors, openings and windows</h2><div class="pal sym" id="symPal"></div>
+      <p class="note">Pick a symbol, then click on a wall. It snaps to the wall and swings toward the side your pointer is on.</p></section>
+  </div>
+  <div class="pane" id="p-report" hidden>
+    <section class="sec"><h2>Report header</h2>
+      <div class="row"><label for="mAddr">Address</label><input class="f" id="mAddr" data-m="address"></div>
+      <div class="row"><label for="mCity">City/St</label><input class="f" id="mCity" data-m="city"></div>
+      <div class="row"><label for="mBor">Borrower</label><input class="f" id="mBor" data-m="borrower"></div>
+      <div class="row"><label for="mCli">Client</label><input class="f" id="mCli" data-m="client"></div>
+      <div class="row"><label for="mFile">File #</label><input class="f" id="mFile" data-m="file"></div>
+      <div class="row"><label for="mCo">Company</label><input class="f" id="mCo" data-m="company"></div>
+      <h2 style="margin-top:14px">Export</h2>
+      <div class="row"><label style="width:auto;color:var(--ink)"><input type="checkbox" id="oCol"> Print area colors (blue for living, periwinkle for basement)</label></div>
+      <div class="row"><label style="width:auto;color:var(--ink)"><input type="checkbox" id="oHdr"> Print property header under the Sketch bar</label></div>
+      <div class="row"><label style="width:auto;color:var(--ink)"><input type="checkbox" id="oNlc"> Also include garage, porch, deck and other non-living areas in Area Calculation (basement areas are always included)</label></div>
+      <h2 style="margin-top:14px">My labels and symbols</h2>
+      <div class="row"><button class="b" id="bLibOut">Back up library</button><button class="b" id="bLibIn">Load library</button><input type="file" id="libIn" accept=".json,application/json" hidden></div>
+      <p class="note">Your own labels and symbols are kept in this browser for every sketch. Back them up to a file to keep them safe or to use them on another computer.</p>
+      <p class="note">Your sketch saves in this browser as you work. Save file keeps a copy with the appraisal; Open brings it back.</p></section>
+  </div>
+</aside>
+
+<footer class="bar">
+  <span class="hint" id="hint"></span>
+  <label>Measurement <select id="oUnit"><option value="dec">Decimal (27.5ft)</option><option value="fi">Ft-in (27'6")</option></select></label>
+  <label>Precision <select id="oSnap"><option value="0.1">1/10 ft</option><option value="0.5">1/2 ft</option><option value="1">1 ft</option></select></label>
+  <label>Angle snap <select id="oAng"><option value="0">Off</option><option value="45">45°</option><option value="90">90°</option></select></label>
+  <label>Grid <select id="oGrid"><option value="1">Show</option><option value="0">Hide</option></select></label>
+  <label><input type="checkbox" id="oPc"> Calc pieces</label>
+  <span class="copy">© 2026 Sorenson Appraisal Service. All rights reserved.</span>
+</footer>
+</div>
+
+<div class="modal" id="modal"><div><p style="margin:0 0 8px">Right-click (or long-press) the image to save or copy it.</p><div id="mImgs" style="display:grid;gap:12px"></div><div class="row" style="margin-top:8px"><button class="b" id="mClose">Close</button></div></div></div>
+<div class="modal" id="symEd"><div style="width:min(640px,100%)">
+  <h2 style="margin:0 0 12px;font-size:17px">Draw a symbol</h2>
+  <div class="row"><label for="eN" style="font-size:12.5px;color:var(--mut);width:62px">Name</label><input class="f" id="eN" placeholder="e.g. Fireplace"></div>
+  <div class="row"><label for="eW" style="font-size:12.5px;color:var(--mut);width:62px">Size</label><input class="f" id="eW" inputmode="decimal" style="max-width:80px" value="5"><span>ft wide ×</span><input class="f" id="eH" inputmode="decimal" style="max-width:80px" value="3" aria-label="Depth"><span>ft deep</span></div>
+  <div class="row"><label for="eK" style="font-size:12.5px;color:var(--mut);width:62px">Placed</label><select class="f" id="eK"><option value="free">Anywhere — fixtures, stairs, fireplace</option><option value="wall">In a wall, cutting an opening — doors, windows</option></select></div>
+  <div class="row"><span style="font-size:12.5px;color:var(--mut);width:62px">Draw</span><div class="grp" id="eT"><button class="b on" data-t="l">Line</button><button class="b" data-t="r">Rectangle</button><button class="b" data-t="c">Circle</button></div><button class="b" id="eUndo">Undo</button><button class="b" id="eClr">Clear</button></div>
+  <svg id="eCv" style="width:100%;height:340px;background:var(--paper);border:1px solid var(--line);border-radius:8px;touch-action:none;display:block;cursor:crosshair"></svg>
+  <p class="note">Drag on the grid to draw; ends snap to 3 inches. The dashed box is the symbol's size. For in-wall symbols the gray band is the wall.</p>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="b" id="eCancel">Cancel</button><button class="b pri" id="eSave">Save to my symbols</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),cv=$('#cv');
+const TYPES={
+ gla1:{l:'GLA – Main level',n:'First Floor',c:'gla',cat:'gla',cap:1},
+ gla2:{l:'GLA – Upper level',n:'Second Floor',c:'gla',cat:'gla',cap:1},
+ gla3:{l:'GLA – Other level',n:'Level',c:'gla',cat:'gla',cap:1},
+ opn:{l:'Open to below (subtract)',n:'Open to Below',c:'sub',cat:'opn',dash:1},
+ non:{l:'Finished, non-GLA (< 7 ft)',n:'Finished Non-GLA',c:'non',cat:'non',dash:1,cap:1},
+ bsmt:{l:'Basement – total',n:'Basement',c:'bs',cat:'bsmt',cap:1},
+ bfin:{l:'Basement – finished',n:'Finished Basement',c:'bf',cat:'bfin',dash:1},
+ gar:{l:'Garage',n:'Garage',c:'gar',cat:'gar'},
+ cpt:{l:'Carport',n:'Carport',c:'gar',cat:'cpt',dash:1},
+ por:{l:'Porch',n:'Porch',c:'out',cat:'por'},
+ dek:{l:'Deck',n:'Deck',c:'out',cat:'dek',dash:1},
+ pat:{l:'Patio',n:'Patio',c:'out',cat:'pat',dash:1},
+ oth:{l:'Other (non-living)',n:'Storage',c:'out',cat:'oth'}};
+const FILL={gla1:'#d3e6fc',gla2:'#bcd7f8',gla3:'#a7c9f3',non:'#e2ecf8',bsmt:'#d6d8f5',bfin:'#b8bdef',opn:'#fbe1db',gar:'#e3e7ee',cpt:'#e9ecf1',por:'#e4eef3',dek:'#e4eef3',pat:'#eaf1f4',oth:'#e8ebf0'};
+const ORDER=['bsmt','bfin','gla','non','gar','cpt','por','dek','pat','oth','opn'];
+const LABELS=['Balcony','Bath','Half Bath','Bedroom','Primary\nBedroom','Primary\nBath','Closet','WIC','Cold\nStorage','Covered','Deck','Den','Dining','Entry','Family\nRoom','Living\nRoom','Great\nRoom','Kitchen','Kitchenette','Laundry','Loft','Mud Room','Office','Pantry','Patio','Porch','Rec Room','Sitting','Staircase','Storage','Study','Utility','Mech','Bonus\nRoom','FP','Nook'];
+const SYMS=[["3' opening",'open',3],['Door – left 90°','door90',3,-1],['Door – right 90°','door90',3,1],['Door – left 45°','door45',3,-1],['Door – right 45°','door45',3,1],['Double door','door2',5],['Bifold – single','bif1',3],['Bifold – double','bif2',6],["Sliding 5'",'slide',5],["Sliding 6'",'slide',6],["Sliding 8'",'slide',8],["Garage door 16'",'gar',16],["Garage door 9'",'gar',9],["Window 4'",'win',4]];
+const KEY='sas-sketch-v1';
+const SAMPLE={meta:{address:'',city:'',borrower:'',client:'',file:'',company:'Sorenson Appraisal Service'},opts:{snap:0.5,unit:'dec',ang:0,grid:1,pieces:false},sample:true,
+ areas:[{id:'a1',name:'First Floor',type:'gla1',pts:[[0,0],[40,0],[40,12],[50,12],[50,30],[0,30]]},{id:'a2',name:'2 Car Attached',type:'gar',pts:[[50,12],[72,12],[72,36],[50,36]]},{id:'a3',name:'Porch',type:'por',pts:[[12,30],[28,30],[28,36.5],[12,36.5]]},{id:'a4',name:'Deck',type:'dek',pts:[[14,0],[28,0],[28,-12],[14,-12]]}],
+ labels:[{id:'l1',x:7,y:7,t:'Kitchen',z:1},{id:'l2',x:22,y:6,t:'Dining',z:1},{id:'l3',x:20,y:20,t:'Living\nRoom',z:1},{id:'l4',x:43,y:22,t:'Bedroom',z:1},{id:'l5',x:34,y:7,t:'Bath',z:1}],
+ syms:[{id:'s1',k:'gar',x:61,y:36,a:0,w:16,side:-1,h:1},{id:'s2',k:'door90',x:20,y:30,a:0,w:3,side:-1,h:-1},{id:'s3',k:'slide',x:21,y:0,a:0,w:6,side:1,h:1},{id:'s4',k:'door90',x:50,y:20,a:90,w:3,side:-1,h:1}]};
+let kadj='',pendW=null,cur=0,kbuf='',S,sel=null,mode='sel',draft=null,startPt=null,hov=null,pend=null,V={s:12,ox:60,oy:60},hist=[],fut=[],drag=null,ptrs=new Map(),downloads=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r4=v=>Math.round(v*1e4)/1e4,nf=v=>String(Math.round(v*100)/100),sf=v=>Math.round(v).toLocaleString('en-US'),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function fmtLen(v){v=Math.abs(v);if(S.opts.unit==='fi'){let f=Math.floor(v+1e-9),i=Math.round((v-f)*12);if(i===12){f++;i=0}return `${f}'${i}"`}return String(Math.round(v*10)/10)+'ft'}
+function norm(j){j.meta=Object.assign({},SAMPLE.meta,j.meta||{});j.opts=Object.assign({},SAMPLE.opts,j.opts||{});j.areas=(j.areas||[]).filter(a=>a&&Array.isArray(a.pts)&&TYPES[a.type]);j.labels=(j.labels||[]).filter(l=>l&&typeof l.t==='string');j.syms=(j.syms||[]).filter(y=>y&&y.k);const mx=Math.max(0,...[...j.areas,...j.labels,...j.syms].map(x=>x.pg||0));j.pages=Math.max(j.pages||1,mx+1);return j}
+const onP=x=>(x.pg||0)===cur,PA=()=>S.areas.filter(onP),PL=()=>S.labels.filter(onP),PS=()=>S.syms.filter(onP);
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.areas&&!j.sample)return norm(j)}catch(e){}return norm(JSON.parse(JSON.stringify(SAMPLE)))}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let dirty=false;function setDirty(v){dirty=v;const d=$('#dirty');if(d)d.hidden=!v}
+window.addEventListener('beforeunload',e=>{if(dirty&&(S.areas.length||S.labels.length)){e.preventDefault();e.returnValue='You have unsaved sketch changes.';return e.returnValue}});
+function snap(){setDirty(true);hist.push(JSON.stringify(S));if(hist.length>200)hist.shift();fut=[];S.sample=false}
+function done(){persist();render();panel()}
+
+/* ---------- geometry ---------- */
+// curved walls: a point's 3rd value is the sagitta (rise) of the wall that starts there, measured along the wall's left normal
+const bul=p=>p[2]||0,keepB=(p,x,y)=>p[2]?[x,y,p[2]]:[x,y];
+function arcG(p,q,h){const dx=q[0]-p[0],dy=q[1]-p[1],c=Math.hypot(dx,dy),ah=Math.abs(h),r=(c*c/4+h*h)/(2*ah),th=4*Math.atan(2*ah/c),nx=-dy/c,ny=dx/c,mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,o=h-Math.sign(h)*r;
+  return {c,r,th,len:r*th,seg:r*r/2*(th-Math.sin(th)),ax:mx+nx*h,ay:my+ny*h,cx:mx+nx*o,cy:my+ny*o,nx,ny}}
+function arcPts(p,q,h,n=16){const g=arcG(p,q,h),a0=Math.atan2(p[1]-g.cy,p[0]-g.cx),am=Math.atan2(g.ay-g.cy,g.ax-g.cx),nd=x=>Math.atan2(Math.sin(x),Math.cos(x)),s=Math.abs(nd(a0+g.th/2-am))<1e-3?1:-1,o=[];
+  for(let k=1;k<n;k++){const a=a0+s*g.th*k/n;o.push([g.cx+g.r*Math.cos(a),g.cy+g.r*Math.sin(a)])}return o}
+function fl(P){if(!P.some(bul))return P;const o=[];P.forEach((p,i)=>{o.push(p);if(bul(p))o.push(...arcPts(p,P[(i+1)%P.length],bul(p)))});return o}
+const sareaC=P=>{let a=0;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];a+=p[0]*q[1]-q[0]*p[1]}return a/2};
+const sarea=P=>{let a=sareaC(P);P.forEach((p,i)=>{const h=bul(p);if(h)a-=Math.sign(h)*arcG(p,P[(i+1)%P.length],h).seg});return a};
+const perim=P=>P.reduce((s,p,i)=>{const q=P[(i+1)%P.length],h=bul(p);return s+(h?arcG(p,q,h).len:Math.hypot(q[0]-p[0],q[1]-p[1]))},0);
+function pathD(P,X,Y,s){let d='M'+X(P[0][0])+' '+Y(P[0][1]);P.forEach((p,i)=>{const q=P[(i+1)%P.length],h=bul(p);if(h){const g=arcG(p,q,h),r=(g.r*s).toFixed(1);d+=`A${r} ${r} 0 ${Math.abs(h)>g.c/2?1:0} ${h>0?0:1} ${X(q[0])} ${Y(q[1])}`}else d+='L'+X(q[0])+' '+Y(q[1])});return d+'Z'}
+const outSign=a=>sareaC(a.pts)>0?-1:1;
+function inside(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function pieces(P){
+  const ys=[...new Set(P.map(p=>r4(p[1])))].sort((a,b)=>a-b),out=[];let open=[];
+  for(let k=0;k<ys.length-1;k++){const y0=ys[k],y1=ys[k+1],ym=(y0+y1)/2,xs=[];
+    for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if((a[1]<ym)!==(b[1]<ym)){const f=t=>a[0]+(b[0]-a[0])*(t-a[1])/(b[1]-a[1]);xs.push([f(ym),f(y0),f(y1)])}}
+    xs.sort((a,b)=>a[0]-b[0]);const nop=[];
+    for(let j=0;j+1<xs.length;j+=2){const L=xs[j],R=xs[j+1],pc={y0,y1,tl:L[1],tr:R[1],bl:L[2],br:R[2]};
+      pc.rect=Math.abs(pc.tl-pc.bl)<1e-6&&Math.abs(pc.tr-pc.br)<1e-6;
+      const pr=pc.rect&&open.find(o=>o.rect&&o.y1===y0&&Math.abs(o.tl-pc.tl)<1e-6&&Math.abs(o.tr-pc.tr)<1e-6);
+      if(pr){pr.y1=y1;nop.push(pr)}else{out.push(pc);nop.push(pc)}}
+    open=nop}
+  return out.map(p=>{const a=p.tr-p.tl,b=p.br-p.bl,h=p.y1-p.y0,area=(a+b)/2*h;let txt;
+    if(Math.abs(a-b)<1e-6)txt=`${nf(a)} × ${nf(h)}`;else if(Math.abs(a)<1e-6||Math.abs(b)<1e-6)txt=`½ × ${nf(Math.max(a,b))} × ${nf(h)}`;else txt=`½ × (${nf(a)} + ${nf(b)}) × ${nf(h)}`;
+    return {...p,a,b,h,area,txt,cx:(p.tl+p.tr+p.bl+p.br)/4,cy:(p.y0+p.y1)/2}})}
+function selfCross(P){const n=P.length,o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])),X=(a,b,c,d)=>o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0;
+  for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;if(X(P[i],P[(i+1)%n],P[j],P[(j+1)%n]))return true}return false}
+const info=a=>{const P=a.pts,sg=Math.sign(sareaC(P))||1,arcs=[];P.forEach((p,i)=>{const h=bul(p);if(!h)return;const g=arcG(p,P[(i+1)%P.length],h),ar=-Math.sign(h)*sg*g.seg,rise=Math.abs(h);
+    arcs.push({arc:1,c:g.c,rise,f:g.seg/(g.c*rise),area:ar,txt:`Arc ${nf(g.c)} × ${nf(rise)} × ${(g.seg/(g.c*rise)).toFixed(2)}${ar<0?' (−)':''}`,cx:(g.ax*2+(p[0]+P[(i+1)%P.length][0])/2)/3,cy:(g.ay*2+(p[1]+P[(i+1)%P.length][1])/2)/3})});
+  return {area:Math.abs(sarea(P)),per:perim(P),pcs:[...pieces(P),...arcs],bad:selfCross(P),curved:arcs.length>0}};
+function bounds(list){let a=[1e9,1e9,-1e9,-1e9];for(const ar of list)for(const p of fl(ar.pts)){a[0]=Math.min(a[0],p[0]);a[1]=Math.min(a[1],p[1]);a[2]=Math.max(a[2],p[0]);a[3]=Math.max(a[3],p[1])}return a[0]>a[2]?[0,0,40,30]:a}
+
+/* ---------- vectors ---------- */
+function parseLen(s){const m=s.match(/^(\d+(?:\.\d+)?)(?:'(?:(\d+(?:\.\d+)?)"?)?)?$/);return m?+m[1]+(m[2]?+m[2]/12:0):NaN}
+function parseVec(str){const toks=str.toUpperCase().replace(/[,;]/g,' ').replace(/([UDLRNSEW])\s+(?=\d)/g,'$1').split(/\s+/).filter(Boolean),out=[];
+  for(const t of toks){const parts=[...t.matchAll(/([UDLRNSEW])([\d.'"]+)/g)];
+    if(!parts.length||parts.map(p=>p[0]).join('')!==t)throw new Error(`Can't read "${t}" — use a direction then a length, like R12.5`);
+    let dx=0,dy=0;for(const p of parts){const v=parseLen(p[2]);if(isNaN(v))throw new Error(`Bad length in "${t}"`);const d=p[1];
+      if(d==='U'||d==='N')dy-=v;else if(d==='D'||d==='S')dy+=v;else if(d==='L'||d==='W')dx-=v;else dx+=v}
+    out.push([dx,dy])}return out}
+const toVec=P=>P.map((p,i)=>{const q=P[(i+1)%P.length],dx=r4(q[0]-p[0]),dy=r4(q[1]-p[1]);return (dx?(dx>0?'R':'L')+nf(Math.abs(dx)):'')+(dy?(dy<0?'U':'D')+nf(Math.abs(dy)):'')}).filter(Boolean).join(' ');
+function walk(st,vecs){const pts=[st.slice()];for(const v of vecs){const l=pts[pts.length-1];pts.push([r4(l[0]+v[0]),r4(l[1]+v[1])])}return pts}
+function dedupe(P){const o=[];for(const p of P){const l=o[o.length-1];if(!l||Math.abs(l[0]-p[0])>1e-4||Math.abs(l[1]-p[1])>1e-4)o.push(p)}
+  while(o.length>1&&Math.hypot(o[0][0]-o[o.length-1][0],o[0][1]-o[o.length-1][1])<0.011)o.pop();
+  return o.filter((p,i)=>{const a=o[(i-1+o.length)%o.length],b=o[(i+1)%o.length];return o.length<4||bul(p)||bul(a)||Math.abs((p[0]-a[0])*(b[1]-a[1])-(p[1]-a[1])*(b[0]-a[0]))>1e-6})}
+
+/* ---------- view & snapping ---------- */
+const sx=x=>x*V.s+V.ox,sy=y=>y*V.s+V.oy,fx=x=>(x-V.ox)/V.s,fy=y=>(y-V.oy)/V.s;
+function contentBox(){const vis=PA().filter(a=>!a.hid);return bounds(draft?[...vis,{pts:draft.pts}]:vis)}
+function fit(){const W=cv.clientWidth,H=cv.clientHeight,b=contentBox(),w=Math.max(b[2]-b[0],10),h=Math.max(b[3]-b[1],10);
+  V.s=cl(Math.min((W-140)/w,(H-170)/h),2,60);V.ox=W/2-(b[0]+w/2)*V.s;V.oy=(H-60)/2-(b[1]+h/2)*V.s;render()}
+function center(){const W=cv.clientWidth,H=cv.clientHeight,b=contentBox();V.ox=W/2-(b[0]+b[2])/2*V.s;V.oy=(H-60)/2-(b[1]+b[3])/2*V.s;render()}
+function zoomAt(k,x,y){const s=cl(V.s*k,2,120);V.ox=x-(x-V.ox)*s/V.s;V.oy=y-(y-V.oy)*s/V.s;V.s=s;render()}
+function snapPt(x,y,ex){const tol=12/V.s;let best=null,bd=tol;
+  for(const a of PA()){if(a===ex||a.hid)continue;for(const p of a.pts){const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=p}}}
+  if(draft)for(const p of draft.pts){const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=p}}
+  if(best)return [best[0],best[1],1];const g=+S.opts.snap;return [r4(Math.round(x/g)*g),r4(Math.round(y/g)*g),0]}
+function drawPt(F){const p=snapPt(F[0],F[1]);if(!draft||p[2])return p;const l=draft.pts[draft.pts.length-1],a=+S.opts.ang,g=+S.opts.snap;
+  if(a){const dx=F[0]-l[0],dy=F[1]-l[1],st=a*Math.PI/180,th=Math.atan2(dy,dx),q=Math.round(th/st)*st,len=Math.round(Math.hypot(dx,dy)*Math.cos(th-q)/g)*g;return [r4(l[0]+len*Math.cos(q)),r4(l[1]+len*Math.sin(q)),0]}
+  if(Math.abs(sy(F[1])-sy(l[1]))<9)return [p[0],l[1],0];if(Math.abs(sx(F[0])-sx(l[0]))<9)return [l[0],p[1],0];return p}
+function nearWall(x,y,px){let best=null,bd=px/V.s;
+  for(const a of PA()){if(a.hid)continue;const n=a.pts.length;for(let i=0;i<n;i++){const p=a.pts[i],q=a.pts[(i+1)%n],L2=(q[0]-p[0])**2+(q[1]-p[1])**2;if(!L2)continue;
+    if(bul(p)){const A=[p,...arcPts(p,q,bul(p)),q];for(let k=0;k<A.length-1;k++){const s0=A[k],s1=A[k+1],l2=(s1[0]-s0[0])**2+(s1[1]-s0[1])**2,tt=l2?cl(((x-s0[0])*(s1[0]-s0[0])+(y-s0[1])*(s1[1]-s0[1]))/l2,0,1):0,d=Math.hypot(x-s0[0]-tt*(s1[0]-s0[0]),y-s0[1]-tt*(s1[1]-s0[1]));if(d<bd){bd=d;best={a,p,q,L:Math.sqrt(L2),t:.5,arc:1}}}continue}
+    const t=cl(((x-p[0])*(q[0]-p[0])+(y-p[1])*(q[1]-p[1]))/L2,0,1),cx=p[0]+t*(q[0]-p[0]),cy=p[1]+t*(q[1]-p[1]),d=Math.hypot(x-cx,y-cy);if(d<bd){bd=d;best={a,p,q,L:Math.sqrt(L2),t}}}}return best}
+function onWall(w,x,y,px){const n=nearWall(x,y,px);if(!n)return null;const{p,q,L,a}=n,ux=(q[0]-p[0])/L,uy=(q[1]-p[1])/L,g=+S.opts.snap;
+  let s=Math.round(n.t*L/g)*g;if(L>=w)s=cl(s,w/2,L-w/2);const X=r4(p[0]+ux*s),Y=r4(p[1]+uy*s),vx=-uy,vy=ux;
+  let d=(x-X)*vx+(y-Y)*vy,side=Math.sign(d);if(Math.abs(d)<0.3)side=inside(fl(a.pts),X+vx*.5,Y+vy*.5)?1:-1;
+  return {x:X,y:Y,a:r4(Math.atan2(uy,ux)*180/Math.PI),side:side||1}}
+
+/* ---------- drawing ---------- */
+function symSVG(y,T,o){const k=T.s,X=(y.x*k+T.ox).toFixed(1),Y=(y.y*k+T.oy).toFixed(1),w=y.w*k,hw=w/2,sd=y.side||1,hg=y.h||-1,u=cl(k*.22,2.5,8),ink=o.exp?'#111':'var(--wall)',pap=o.exp?'#fff':'var(--paper)',sw=o.exp?2:1.4;
+  let g=`<g transform="translate(${X} ${Y}) rotate(${y.a||0})" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="round">`;
+  if(y.k!=='win'&&y.k!=='gar'&&!(y.k==='cust'&&!y.wall))g+=`<line x1="${-hw}" y1="0" x2="${hw}" y2="0" stroke="${pap}" stroke-width="${o.wall+3}" stroke-linecap="butt"/>`;
+  const leaf=(hx,ang,len,to)=>{const lx=hx-Math.sign(hx||1)*len*Math.cos(ang),ly=sd*len*Math.sin(ang),sweep=sd*Math.sign(hx||1)>0?1:0;return `<line x1="${hx}" y1="0" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}"/><path d="M${lx.toFixed(1)} ${ly.toFixed(1)}A${len} ${len} 0 0 ${sweep} ${to} 0" stroke-width="${sw*.7}"/>`};
+  if(y.k==='door90')g+=leaf(hg*hw,Math.PI/2,w,-hg*hw);
+  else if(y.k==='door45')g+=leaf(hg*hw,Math.PI/4,w,-hg*hw);
+  else if(y.k==='door2')g+=leaf(-hw,Math.PI/2,hw,0)+leaf(hw,Math.PI/2,hw,0);
+  else if(y.k==='open')g+=`<line x1="${-hw}" y1="${-u}" x2="${-hw}" y2="${u}"/><line x1="${hw}" y1="${-u}" x2="${hw}" y2="${u}"/>`;
+  else if(y.k==='bif1')g+=`<polyline points="${-hw},0 0,${sd*w*.35} ${hw},0"/>`;
+  else if(y.k==='bif2')g+=`<polyline points="${-hw},0 ${-hw/2},${sd*w*.22} 0,0 ${hw/2},${sd*w*.22} ${hw},0"/>`;
+  else if(y.k==='slide')g+=`<line x1="${-hw}" y1="${-u*.6}" x2="${hw*.12}" y2="${-u*.6}" stroke-width="${sw*1.6}"/><line x1="${-hw*.12}" y1="${u*.6}" x2="${hw}" y2="${u*.6}" stroke-width="${sw*1.6}"/>`;
+  else if(y.k==='gar')g+=`<rect x="${-hw}" y="${-u*.7}" width="${w}" height="${u*1.4}" fill="${pap}" stroke-width="${sw*.8}"/><line x1="${-hw}" y1="0" x2="${hw}" y2="0" stroke-width="${sw*.6}"/>`;
+  else if(y.k==='win')g+=`<rect x="${-hw}" y="${-u*.7}" width="${w}" height="${u*1.4}" fill="${pap}" stroke-width="${sw*.8}"/><line x1="${-hw}" y1="0" x2="${hw}" y2="0" stroke-width="${sw*.6}"/>`;
+  else if(y.k==='cust'){const f=k*y.w/(y.bw||y.w);g+=`<g transform="scale(${(y.h||1)<0?-1:1} ${sd})">`+(y.sh||[]).map(q=>q.t==='l'?`<line x1="${(q.x1*f).toFixed(1)}" y1="${(q.y1*f).toFixed(1)}" x2="${(q.x2*f).toFixed(1)}" y2="${(q.y2*f).toFixed(1)}"/>`:q.t==='r'?`<rect x="${(Math.min(q.x1,q.x2)*f).toFixed(1)}" y="${(Math.min(q.y1,q.y2)*f).toFixed(1)}" width="${(Math.abs(q.x2-q.x1)*f).toFixed(1)}" height="${(Math.abs(q.y2-q.y1)*f).toFixed(1)}"/>`:`<circle cx="${(q.x1*f).toFixed(1)}" cy="${(q.y1*f).toFixed(1)}" r="${(Math.hypot(q.x2-q.x1,q.y2-q.y1)*f).toFixed(1)}"/>`).join('')+'</g>'}
+  const tall=y.k==='cust'?(y.bh||1)*k*y.w/(y.bw||y.w)/2:(y.k.startsWith('door')||y.k.startsWith('bif')?w:u);
+  if(o.on)g+=`<rect x="${-hw-4}" y="${-tall-4}" width="${w+8}" height="${tall*2+8}" stroke="var(--acc)" stroke-dasharray="4 3" stroke-width="1.2"/>`;
+  return g+'</g>'}
+function labLines(l){return String(l.t).split('\n')}
+function labFs(T,l,exp){return (exp?cl(T.s*1.1,18,28):cl(T.s,9,19))*(l.z||1)}
+function scene(T,o){
+  const X=x=>(x*T.s+T.ox).toFixed(1),Y=y=>(y*T.s+T.oy).toFixed(1),ff=o.exp?'Arial,Helvetica,sans-serif':'Inter,sans-serif',fc=o.exp?'Arial Narrow,Arial,sans-serif':'"IBM Plex Sans Condensed",sans-serif',ink=o.exp?'#111':'var(--wall)',inkT=o.exp?'#222':'var(--ink)';
+  const dfs=o.exp?cl(T.s*.8,15,22):cl(T.s*.78,9,12),wall=o.exp?3:2.2;o.wall=wall;
+  const P=o.pg??cur,onPP=x=>(x.pg||0)===P,list=S.areas.filter(a=>!a.hid&&onPP(a)).sort((a,b)=>ORDER.indexOf(TYPES[a.type].cat)-ORDER.indexOf(TYPES[b.type].cat));
+  let fill='',walls='',hand='';const seen=new Set(),items=[];
+  // every piece of text is placed through a collision pass: important text first, then dimensions fill in where they fit
+  const tw=(t,fs,k)=>String(t).length*fs*(k||.55)+6,add=(prio,w,h,cands,draw,keep,avoid)=>items.push({prio,w,h,cands,draw,keep,avoid,ord:items.length});
+  const sb=a=>{const c=bounds([a]);return [c[0]*T.s+T.ox,c[1]*T.s+T.oy,c[2]*T.s+T.ox,c[3]*T.s+T.oy]};
+  for(const a of list){const t=TYPES[a.type],on=o.sel&&(o.sel.k==='wall'||o.sel.k==='walls'?o.sel.o.a:o.sel.o)===a,d=pathD(a.pts,X,Y,T.s),I=info(a);
+    if(!o.exp)fill+=`<path d="${d}" fill="var(--f-${a.type})" fill-opacity="${on?.95:.8}"/>`;else if(S.opts.color!==false)fill+=`<path d="${d}" fill="${FILL[a.type]}"/>`;
+    walls+=`<path d="${d}" fill="none" stroke="${on?'var(--acc)':t.c==='sub'?(o.exp?'#cc4128':'var(--sub-s)'):ink}" stroke-width="${wall}" stroke-linejoin="miter" ${t.dash?`stroke-dasharray="${wall*3.5} ${wall*2}"`:''}/>`;
+    if(o.pieces)I.pcs.forEach((p,k)=>{const txt=p.arc?`P${k+1}`:(I.pcs.length>1?'P'+(k+1)+'  ':'')+p.txt,px=+X(p.cx),py=+Y(p.cy)+(p.arc?0:dfs*2.4);
+      if(!p.arc)walls+=`<path d="M${X(p.tl)} ${Y(p.y0)}L${X(p.tr)} ${Y(p.y0)}L${X(p.br)} ${Y(p.y1)}L${X(p.bl)} ${Y(p.y1)}Z" fill="none" stroke="${o.exp?'#999':'var(--mut)'}" stroke-width="1" stroke-dasharray="2 3"/>`;
+      add(0,tw(txt,dfs,.48),dfs*1.2,[[px,py],[px,py-dfs*1.4],[px,py+dfs*1.4]],(x,y)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${dfs}" fill="${o.exp?'#777':'var(--mut)'}" font-family="${fc}">${txt}</text>`,false)});
+    const n=a.pts.length,cw=sareaC(a.pts);
+    a.pts.forEach((p,i)=>{const q=a.pts[(i+1)%n],h=bul(p),G=h?arcG(p,q,h):null,L=h?G.len:Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<1e-6||L*T.s<26)return;
+      const k=[p,q].map(v=>v[0].toFixed(2)+','+v[1].toFixed(2)).sort().join('|')+(h?'~'+Math.abs(h).toFixed(2):'');if(seen.has(k))return;seen.add(k);
+      let nx=(q[1]-p[1])/L,ny=-(q[0]-p[0])/L;if(cw<0){nx=-nx;ny=-ny}
+      {const tx=(p[0]+q[0])/2+nx*.4,ty=(p[1]+q[1])/2+ny*.4;if(list.some(b=>b!==a&&inside(fl(b.pts),tx,ty))){nx=-nx;ny=-ny}}
+      const off=(dfs*.9)/T.s,bx0=h?G.ax:(p[0]+q[0])/2,by0=h?G.ay:(p[1]+q[1])/2;let ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;if(ang>90.1||ang<-89.9)ang+=180;
+      const txt=fmtLen(L),W0=tw(txt,dfs,.5),H0=dfs*1.15,ra=ang*Math.PI/180,aw=Math.abs(W0*Math.cos(ra))+Math.abs(H0*Math.sin(ra)),ah=Math.abs(W0*Math.sin(ra))+Math.abs(H0*Math.cos(ra));
+      const C=f=>[bx0*T.s+T.ox+nx*f*T.s,by0*T.s+T.oy+ny*f*T.s];
+      add(1,aw,ah,[C(off),C(-off),C(off*2.3)],(x,y)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" text-anchor="middle" dominant-baseline="central" font-size="${dfs}" font-weight="500" font-family="${fc}" fill="${inkT}">${txt}</text>`,false)});
+    // caption: living levels below the outline, outbuildings inside
+    const cf=o.exp?cl(T.s*1.05,17,28):cl(T.s*1.05,11,17);
+    if(t.cap){const b=bounds([a]),touch=list.filter(o=>{const c=bounds([o]);return c[0]<=b[2]+.6&&c[2]>=b[0]-.6&&c[1]<=b[3]+.6&&c[3]>=b[1]-.6}),tb=bounds(touch),cx=((b[0]+b[2])/2)*T.s+T.ox,f1=o.exp?cf*1.2:cf,at=`[Area: ${Math.round(I.area)} ft²]`,w=Math.max(tw(a.name,f1,.55),tw(at,cf*.72,.55)),hh=f1*1.25+cf*.9;
+      const below=tb[3]*T.s+T.oy+cf*.7+hh/2,above=tb[1]*T.s+T.oy-cf*.7-hh/2,avoid=list.filter(x=>!touch.includes(x)).map(sb);
+      add(4,w,hh,[[cx,below],[cx,above],[cx,below+hh*.8]],(x,y)=>{const y0=(y-hh/2+f1*.95).toFixed(1),X0=x.toFixed(1);return `<text x="${X0}" y="${y0}" text-anchor="middle" font-family="${ff}" fill="${inkT}"><tspan x="${X0}" font-size="${f1}" font-weight="${o.exp?400:700}">${esc(a.name)}</tspan><tspan x="${X0}" dy="1.15em" font-size="${cf*.72}" fill="${o.exp?'#222':'var(--mut)'}">${at}</tspan></text>`},true,avoid)}
+    else{const pcs=I.pcs.filter(p=>!p.arc).sort((x,y)=>y.area-x.area).slice(0,4);
+      if(pcs.length&&Math.sqrt(I.area)*T.s>40){const w0=o.exp?tw(a.name,cf*1.1,.55):Math.max(tw(a.name,cf*.95,.58),tw(sf(I.area)+' sf',cf*.72)),pw=Math.max(...pcs.map(p=>((p.tr-p.tl+p.br-p.bl)/2)*T.s)),k=cl(pw*.9/w0,.72,1),w=w0*k,hh=(o.exp?cf*1.3:cf*2.1)*k,ab=sb(a);
+        // a name too wide for a narrow area (a porch, a closet) shrinks to fit, or sits just outside it
+        const cands=pcs.map(p=>[p.cx*T.s+T.ox,p.cy*T.s+T.oy]);if(w>pw*1.02)cands.unshift([(ab[0]+ab[2])/2,ab[3]+hh*.75],[(ab[0]+ab[2])/2,ab[1]-hh*.75]);
+        add(2,w,hh,cands,(x,y)=>{const X0=x.toFixed(1),Y0=y.toFixed(1);return `<text x="${X0}" y="${Y0}" text-anchor="middle" font-family="${ff}" fill="${inkT}">${o.exp?`<tspan x="${X0}" dy=".35em" font-size="${(cf*1.1*k).toFixed(1)}">${esc(a.name)}</tspan>`:`<tspan x="${X0}" dy="-.15em" font-size="${(cf*.95*k).toFixed(1)}" font-weight="700">${esc(a.name)}</tspan><tspan x="${X0}" dy="1.25em" font-size="${(cf*.72*k).toFixed(1)}" fill="var(--mut)">${sf(I.area)} sf</tspan>`}</text>`},true)}}
+    if(on&&!o.exp&&(o.sel.k==='wall'||o.sel.k==='walls'))for(const i of (o.sel.k==='wall'?[o.sel.o.i]:o.sel.o.w)){const p=a.pts[i],q=a.pts[(i+1)%n];if(p&&q){const ax=+X(q[0]),ay=+Y(q[1]),ang=Math.atan2(ay-+Y(p[1]),ax-+X(p[0]));
+      hand+=`<path d="M${X(p[0])} ${Y(p[1])}${bul(p)?[...arcPts(p,q,bul(p),24),q].map(v=>'L'+X(v[0])+' '+Y(v[1])).join(''):'L'+ax+' '+ay}" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="M${ax} ${ay}l${(-12*Math.cos(ang)+6*Math.sin(ang)).toFixed(1)} ${(-12*Math.sin(ang)-6*Math.cos(ang)).toFixed(1)}M${ax} ${ay}l${(-12*Math.cos(ang)-6*Math.sin(ang)).toFixed(1)} ${(-12*Math.sin(ang)+6*Math.cos(ang)).toFixed(1)}" stroke="var(--acc)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`}}
+    if(on&&!o.exp)a.pts.forEach((p,i)=>{const q=a.pts[(i+1)%n],G=bul(p)?arcG(p,q,bul(p)):null;hand+=`<circle cx="${X(G?G.ax:(p[0]+q[0])/2)}" cy="${Y(G?G.ay:(p[1]+q[1])/2)}" r="3" fill="#2f6bff"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="#e5484d" stroke="var(--paper)" stroke-width="1.5"/>`})}
+  let sy2='';for(const y of S.syms.filter(onPP))sy2+=symSVG(y,T,{...o,on:o.sel&&o.sel.o===y});
+  for(const l of S.labels.filter(onPP)){const fs=labFs(T,l,o.exp),L=labLines(l),on=o.sel&&o.sel.o===l,w0=Math.max(...L.map(s=>s.length))*fs*.56+6,h0=L.length*fs*1.15+4,[W,H]=l.r?[h0,w0]:[w0,h0],cx=l.x*T.s+T.ox,cy=l.y*T.s+T.oy;
+    const draw=(x,y)=>{const lx=x.toFixed(1),ly=y.toFixed(1);return `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-family="${ff}" fill="${on?'var(--acc)':inkT}" ${l.r?`transform="rotate(-90 ${lx} ${ly})"`:''}>${L.map((s,i)=>`<tspan x="${lx}" dy="${i?'1.15em':(-(L.length-1)*.575+.35).toFixed(2)+'em'}">${esc(s)}</tspan>`).join('')}</text>`};
+    add(3,W,H,[[0,0],[0,-H*.65],[0,H*.65],[0,-H*1.2],[0,H*1.2],[W*.4,0],[-W*.4,0]].map(d=>[cx+d[0],cy+d[1]]),draw,true);
+    if(on)hand+=`<rect x="${(cx-W/2).toFixed(1)}" y="${(cy-H/2).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" rx="4" fill="none" stroke="var(--acc)" stroke-dasharray="4 3"/>`}
+  const ov=(a,b)=>a[0]<b[2]-1&&b[0]<a[2]-1&&a[1]<b[3]-1&&b[1]<a[3]-1,occ=[],txt=[];
+  items.sort((a,b)=>b.prio-a.prio||a.ord-b.ord);
+  for(const it of items){let pick=null,r=null;for(const c of it.cands){const rr=[c[0]-it.w/2,c[1]-it.h/2,c[0]+it.w/2,c[1]+it.h/2];if(!occ.some(q=>ov(q,rr))&&!(it.avoid||[]).some(q=>ov(q,rr))){pick=c;r=rr;break}}
+    if(!pick){if(!it.keep)continue;pick=it.cands[0];r=[pick[0]-it.w/2,pick[1]-it.h/2,pick[0]+it.w/2,pick[1]+it.h/2]}occ.push(r);txt.push(it.draw(pick[0],pick[1]))}
+  return fill+walls+sy2+txt.join('')+hand}
+function grid(W,H){if(S.opts.grid==0)return '';const g=[0.5,1,2,5,10,20,50,100].find(v=>v*V.s>=9)||100,M=g*5;let h='';
+  for(const [st,col] of [[g,'var(--g1)'],[M,'var(--g2)']]){const x0=Math.floor(fx(0)/st)*st,y0=Math.floor(fy(0)/st)*st;let d='';
+    for(let x=x0;sx(x)<=W;x+=st)d+=`M${sx(x).toFixed(1)} 0V${H}`;for(let y=y0;sy(y)<=H;y+=st)d+=`M0 ${sy(y).toFixed(1)}H${W}`;h+=`<path d="${d}" stroke="${col}" stroke-width="1"/>`}return h}
+function render(){const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let h=grid(W,H)+scene(V,{sel});
+  if(draft){const P=draft.pts;h+=`<path d="${P.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(--acc)" stroke-width="2.4"/>`;
+    P.forEach((p,i)=>{h+=`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="${i?3.5:6}" fill="${i?'var(--acc)':'var(--paper)'}" stroke="var(--acc)" stroke-width="2"/>`;if(i){const q=P[i-1],L=Math.hypot(p[0]-q[0],p[1]-q[1]);if(L*V.s>30)h+=`<text x="${sx((p[0]+q[0])/2)}" y="${sy((p[1]+q[1])/2)-8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--acc)" font-family="IBM Plex Sans Condensed,sans-serif">${fmtLen(L)}</text>`}});
+    if(hov&&mode==='draw'&&!pendW&&!kbuf){const l=P[P.length-1],L=Math.hypot(hov[0]-l[0],hov[1]-l[1]);h+=`<line x1="${sx(l[0])}" y1="${sy(l[1])}" x2="${sx(hov[0])}" y2="${sy(hov[1])}" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="5 4"/>`;if(L>0)h+=`<text x="${sx(hov[0])+12}" y="${sy(hov[1])-12}" font-size="13" font-weight="600" fill="var(--acc)">${fmtLen(L)}</text>`}}
+  if(mode==='draw'&&pendW&&draft){const l=draft.pts[draft.pts.length-1],to=pendW.to,L=Math.hypot(to[0]-l[0],to[1]-l[1]),cl0=Math.hypot(to[0]-draft.pts[0][0],to[1]-draft.pts[0][1])<0.011&&draft.pts.length>2,ga=d=>d[0]?(d[0]>0?'→':'←'):(d[1]>0?'↓':'↑'),un=kadj&&!/^[+-]/.test(kadj),dx=to[0]-l[0],dy=to[1]-l[1],dg=pendW.diag?`${fmtLen(dy)} ${dy<0?'↑':'↓'} + ${fmtLen(dx)} ${dx>0?'→':'←'} = ${fmtLen(L)} at ${Math.round(Math.atan2(Math.abs(dy),Math.abs(dx))*180/Math.PI)}°`:'',
+    t=un?(pendW.diag?`${fmtLen(L)} · press an arrow to add ${esc(kadj)} that way`:`${fmtLen(pendW.len)} · ${ga(pendW.dir)} adds ${esc(kadj)}, ${ga([-pendW.dir[0],-pendW.dir[1]])} subtracts, ${pendW.dir[0]?'↑ ↓':'← →'} angles`):pendW.diag?dg:(kadj?`${fmtLen(pendW.len)} ${kadj[0]} ${esc(kadj.slice(1))||'…'} = ${pendW.bad?'—':fmtLen(L)}`:fmtLen(L))+(pendW.bad?' · too short':cl0?' · Enter closes':' · Enter to place'),w=t.length*7.6+18;
+    h+=`<line x1="${sx(l[0])}" y1="${sy(l[1])}" x2="${sx(to[0])}" y2="${sy(to[1])}" stroke="var(--acc)" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${sx(to[0])}" cy="${sy(to[1])}" r="5" fill="var(--paper)" stroke="var(--acc)" stroke-width="2.5"/>`;
+    let bx=sx(to[0])+14;const by=Math.max(6,sy(to[1])-30);if(bx+w>cv.clientWidth-8)bx=sx(to[0])-14-w;
+    h+=`<rect x="${bx}" y="${by}" width="${w}" height="26" rx="6" fill="var(--acc)"/><text x="${bx+9}" y="${by+18}" font-size="14" font-weight="600" fill="#fff" font-family="IBM Plex Sans Condensed,sans-serif">${t}</text>`}
+  else if(mode==='draw'&&kbuf){const at=draft?draft.pts[draft.pts.length-1]:(hov||autoStart()),t=esc(kbuf)+'  then ↑ ↓ ← →',w=t.length*7.6+18,by=Math.max(6,sy(at[1])-30);let bx=sx(at[0])+14;if(bx+w>cv.clientWidth-8)bx=sx(at[0])-14-w;
+    h+=`<rect x="${bx}" y="${by}" width="${w}" height="26" rx="6" fill="var(--acc)"/><text x="${bx+9}" y="${by+18}" font-size="14" font-weight="600" fill="#fff" font-family="IBM Plex Sans Condensed,sans-serif">${t}</text>`}
+  if(mode==='draw'&&hov&&!draft)h+=`<circle cx="${sx(hov[0])}" cy="${sy(hov[1])}" r="5" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
+  if(mode==='sym'&&pend&&hov){const w=symAt(hov);if(w)h+=`<g opacity=".6">${symSVG({...pend,...w},V,{wall:2.2})}</g>`}
+  if(mode==='lab'&&pend&&hov)h+=`<text x="${sx(hov[0])}" y="${sy(hov[1])}" text-anchor="middle" font-size="13" fill="var(--acc)" opacity=".7">${esc(pend.t.replace('\n',' '))}</text>`;
+  if(mode==='sel'&&kbuf){const W=SW();if(W){const a=W.a,i=W.w[0],p=a.pts[i],q=a.pts[(i+1)%a.pts.length],t=esc(kbuf)+'ft · press an arrow to move',w=t.length*7.4+18;let bx=sx((p[0]+q[0])/2)+12;const by=Math.max(6,sy((p[1]+q[1])/2)-36);if(bx+w>cv.clientWidth-8)bx-=w+24;
+    h+=`<rect x="${bx}" y="${by}" width="${w}" height="26" rx="6" fill="var(--acc)"/><text x="${bx+9}" y="${by+18}" font-size="14" font-weight="600" fill="#fff" font-family="IBM Plex Sans Condensed,sans-serif">${t}</text>`}}
+  if(startPt&&!draft)h+=`<circle cx="${sx(startPt[0])}" cy="${sy(startPt[1])}" r="7" fill="var(--acc)" opacity=".85"/>`;
+  cv.innerHTML=h;$('#zPct').textContent=Math.round(V.s/12*100)+'%';hint()}
+function hint(){let t;
+  if(draft){const P=draft.pts,l=P[P.length-1],g=Math.hypot(l[0]-P[0][0],l[1]-P[0][1]);t=`<b>Wall tool — ${esc(draft.name)}:</b> ${P.length} corners${P.length>2?`, open by ${fmtLen(g)}`:''}. Type a length, press an arrow, then Enter to place it (before Enter, type another number and press the same arrow to add it, the opposite arrow to subtract it, or a sideways arrow to make it a diagonal; Backspace clears the preview). An arrow with no number runs to the next corner line (press again to go further). Reaching the start closes the area, or press A. Backspace removes the last wall; Esc cancels.`}
+  else if(mode==='draw')t=`<b>Wall tool:</b> click the starting corner on the grid, type a length (20.5 or 20'6), press an arrow key, then Enter to place the wall. You can also click each corner.`;
+  else if(mode==='lab')t=`<b>Label:</b> click inside the plan to place “${esc((pend&&pend.t||'').replace('\n',' '))}”. Esc to stop.`;
+  else if(mode==='sym')t=`<b>Symbol:</b> click a wall to place ${esc(pend?pend.n:'')}. It swings toward your pointer. Esc to stop.`;
+  else if(sel&&sel.k==='walls')t=`<b>${sel.o.w.length} walls selected:</b> type a distance and press an arrow key, or drag one of them, to move them all. Shift+click to add or remove walls.`;
+  else if(sel&&sel.k==='wall')t=`<b>Wall selected:</b> type a distance and press an arrow to move it; Shift+click more walls to move several; drag it or scroll the wheel over it to curve it; type a new length or curve in the panel; Delete removes it and reopens the area. Drag the area's inside to move it.`;
+  else if(sel)t=`<b>Selected:</b> drag to move${sel.k==='area'?', drag a red corner to reshape':''}${sel.k==='sym'||sel.k==='lab'?', R rotates 90°':''}. Arrow keys nudge, Delete removes.`;
+  else t='Click an area, label or symbol to select it. Drag empty space to pan; scroll or pinch to zoom. Press C to center the sketch; PageUp/PageDown switch pages.';
+  $('#hint').innerHTML=t}
+
+/* ---------- panels ---------- */
+const topts=Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.l}</option>`).join('');$('#nType').innerHTML=topts;$('#sType').innerHTML=topts;
+$('#symPal').innerHTML=SYMS.map((s,i)=>{const y={k:s[1],x:0,y:0,a:0,w:s[1]==='gar'?6:s[1]==='slide'||s[1]==='door2'||s[1]==='bif2'?4:2.6,side:-1,h:s[3]||-1};return `<button data-s="${i}"><svg viewBox="-22 -18 44 26"><line x1="-22" y1="0" x2="22" y2="0" stroke="currentColor" stroke-width="2"/>${symSVG(y,{s:7,ox:0,oy:0},{wall:2,exp:0}).replace(/var\(--wall\)/g,'currentColor')}</svg>${esc(s[0])}</button>`}).join('');
+function totals(){const c={};for(const a of S.areas){const t=TYPES[a.type],v=Math.abs(sarea(a.pts));c[t.cat]=(c[t.cat]||0)+v;if(t.cat==='gla')c[a.type]=(c[a.type]||0)+v}return {c,gla:(c.gla||0)-(c.opn||0)}}
+function sumRows(){const {c,gla}=totals(),R=[['Gross living area',gla,'tot']];
+  for(const k of ['gla1','gla2','gla3'])if(c[k])R.push([TYPES[k].l.replace('GLA – ',''),c[k],'sub']);if(c.opn)R.push(['Less open to below',-c.opn,'sub']);
+  for(const [k,l] of [['bsmt','Basement area'],['bfin','Basement finished'],['non','Finished non-GLA (< 7 ft)'],['gar','Garage'],['cpt','Carport'],['por','Porch'],['dek','Deck'],['pat','Patio'],['oth','Other']])if(c[k])R.push([l,c[k],'']);return R}
+function panel(){cur=Math.min(cur,S.pages-1);pageBar();
+  $('#sum').innerHTML=sumRows().map(([l,v,c])=>`<tr class="${c}"><td>${l}</td><td class="num">${sf(v)} sf</td></tr>`).join('');
+  const {c}=totals();$('#sample').textContent=S.sample?'Sample sketch — press New to start your own.':(c.bfin&&!c.bsmt?'Add a "Basement – total" area so the finished portion has a total to sit within.':'');
+  $('#aCount').textContent=S.areas.length;
+  $('#alist').innerHTML=S.areas.length?S.areas.map(a=>{const t=TYPES[a.type];return `<div class="it${sel&&sel.o===a?' on':''}" data-id="${a.id}"><span class="sw" style="background:var(--f-${a.type});${t.dash?'border-style:dashed':''}"></span><span class="n">${esc(a.name)}<br><span class="t">${t.l}${S.pages>1?' · Page '+((a.pg||0)+1):''}</span></span><span class="num">${sf(Math.abs(sarea(a.pts)))} sf</span><button class="eye" data-eye="${a.id}">${a.hid?'Hidden':'Shown'}</button></div>`}).join(''):'<p class="note">No areas yet. Type vectors under the plan to draw the first one.</p>';
+  $('#calc').innerHTML=S.areas.map(a=>{const I=info(a);return `<tr><td colspan="2"><b>${esc(a.name)}</b> <span style="color:var(--mut)">· perim ${nf(I.per)}'</span></td><td class="num"><b>${(Math.round(I.area*10)/10).toFixed(1)}</b></td></tr>`+I.pcs.map((p,k)=>`<tr><td style="padding-left:12px;color:var(--mut)">P${k+1}</td><td class="num">${p.txt}</td><td class="num">${(Math.round(p.area*10)/10).toFixed(1)}</td></tr>`).join('')}).join('');
+  $('#selBox').hidden=!sel;{const W=SW();$('#selWalls').hidden=!(sel&&sel.k==='walls');$('#selMove').hidden=!W;if(W){$('#mvH').textContent=W.w.length>1?`Move ${W.w.length} walls`:'Move wall';if(sel.k==='walls')$('#wsInfo').textContent=`${W.w.length} selected · ${W.a.name} ${sf(info(W.a).area)} sf`}}$('#selArea').hidden=!(sel&&sel.k==='area');$('#selLab').hidden=!(sel&&sel.k==='lab');$('#selSym').hidden=!(sel&&sel.k==='sym');$('#selWall').hidden=!(sel&&sel.k==='wall');
+  if(sel&&sel.k==='wall'){const {a,i}=sel.o,p=a.pts[i],q=a.pts[(i+1)%a.pts.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]);const hb=bul(p);$('#wInfo').textContent=`${a.name} · wall ${i+1} of ${a.pts.length}`+(hb?` · curved, ${fmtLen(arcG(p,q,hb).len)} along the arc`:'');if(document.activeElement!==$('#wC'))$('#wC').value=hb?nf(hb*outSign(a)):'0';$('#wL').previousElementSibling.textContent=hb?'Chord':'Length';if(document.activeElement!==$('#wL'))$('#wL').value=nf(L);$('#wWarn').textContent=''}
+  const foc=document.activeElement;
+  if(sel&&sel.k==='area'){const a=sel.o,I=info(a);if(foc!==$('#sName'))$('#sName').value=a.name;$('#sType').value=a.type;if(foc!==$('#sVec'))$('#sVec').value=toVec(a.pts);$('#sPgRow').hidden=S.pages<2;$('#sPg').innerHTML=Array.from({length:S.pages},(_,i)=>`<option value="${i}">Page ${i+1}</option>`).join('');$('#sPg').value=String(a.pg||0);$('#selInfo').textContent=`${sf(I.area)} sf · ${nf(I.per)}' perimeter`;$('#sWarn').textContent=I.bad?'Walls of this area cross each other — check the vectors; the area figure is not reliable.':I.curved?'This area has curved walls. Apply vectors would straighten them.':''}
+  if(sel&&sel.k==='lab'){if(foc!==$('#lTxt'))$('#lTxt').value=sel.o.t;$('#lSize').value=String(sel.o.z||1)}
+  if(sel&&sel.k==='sym'){$('#yLibRow').hidden=sel.o.k==='cust';const s=sel.o.k==='cust'?[sel.o.n||'Custom']:SYMS.find(x=>x[1]===sel.o.k);$('#symName').textContent=s?s[0].replace(/\s*\d+'$/,'').replace(/ – (left|right).*/,''):'';if(foc!==$('#yW'))$('#yW').value=nf(sel.o.w);
+    const pre={door90:[2,2.333,2.5,2.667,3,3.5],door45:[2,2.333,2.5,2.667,3,3.5],door2:[4,5,6],open:[2.5,3,4,5,6],bif1:[2,2.5,3],bif2:[4,5,6],slide:[5,6,8],gar:[8,9,10,16,18],win:[2,3,4,5,6]}[sel.o.k]||[];
+    $('#yPre').innerHTML=pre.map(v=>{const f=Math.floor(v+1e-6),i=Math.round((v-f)*12);return `<button class="b" data-w="${v}"${Math.abs(v-sel.o.w)<.01?' style="border-color:var(--acc);color:var(--acc)"':''}>${f}'${i?i+'"':''}</button>`}).join('')}
+  for(const el of document.querySelectorAll('[data-m]'))if(foc!==el)el.value=S.meta[el.dataset.m]||'';
+  $('#addrTop').textContent=[S.meta.address,S.meta.city].filter(Boolean).join(', ');
+  $('#oSnap').value=String(S.opts.snap);$('#oUnit').value=S.opts.unit;$('#oAng').value=String(S.opts.ang);$('#oGrid').value=String(+S.opts.grid);$('#oPc').checked=!!S.opts.pieces;$('#oHdr').checked=!!S.opts.hdr;$('#oCol').checked=S.opts.color!==false;$('#oNlc').checked=!!S.opts.nlc;
+  $('#bUndo').disabled=!hist.length;$('#bRedo').disabled=!fut.length}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;for(const x of document.querySelectorAll('.tabs button'))x.classList.toggle('on',x===b);for(const p of document.querySelectorAll('.pane'))p.hidden=p.id!=='p-'+b.dataset.tab};
+
+/* ---------- actions ---------- */
+function pageBar(){const n=S.pages;let h='';for(let i=0;i<n;i++)h+=`<button data-pg="${i}" class="${i===cur?'on':''}" role="tab" aria-selected="${i===cur}">Page ${i+1}</button>`;
+  h+=`<button data-add="1" title="Add a page">+ Page</button>`;if(n>1)h+=`<button class="x" data-del="1" title="Delete this page">Delete page ${cur+1}</button>`;$('#pages').innerHTML=h}
+function goPage(i){cur=cl(i,0,S.pages-1);sel=null;draft=null;startPt=null;kbuf='';pageBar();if(PA().length)fit();else{V.s=12;V.ox=cv.clientWidth/2-20*V.s;V.oy=(cv.clientHeight-60)/2-15*V.s;render()}panel()}
+let delArm=0;
+$('#pages').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pg!=null){goPage(+b.dataset.pg);return}
+  if(b.dataset.add){snap();S.pages++;persist();goPage(S.pages-1);toast('Page '+S.pages+' added');return}
+  if(b.dataset.del){const has=PA().length+PL().length+PS().length;if(has&&Date.now()-delArm>3000){delArm=Date.now();b.textContent='Click again — deletes its drawings';return}
+    snap();const d=cur;for(const k of ['areas','labels','syms'])S[k]=S[k].filter(x=>(x.pg||0)!==d).map(x=>{if((x.pg||0)>d)x.pg--;return x});S.pages--;persist();goPage(Math.min(d,S.pages-1));toast('Page deleted');}};
+function setMode(m,p){mode=m;kbuf='';kadj='';pendW=null;pend=p||null;if(m!=='draw'){draft=null}if(m!=='sel')startPt=null;
+  for(const [id,k] of [['#tSel','sel'],['#tDraw','draw'],['#tLab','lab'],['#tSym','sym']])$(id).classList.toggle('on',m===k);
+  for(const b of document.querySelectorAll('.pal button'))b.classList.toggle('on',!!p&&((p.li!=null&&b.dataset.l==p.li)||(p.si!=null&&b.dataset.s==p.si)||(p.mi!=null&&b.dataset.ms==p.mi)||(p.mli!=null&&b.dataset.ml==p.mli)));
+  render()}
+function select(k,o){if(mode==='sel')kbuf='';sel=o?{k,o}:null;render();panel()}
+function newName(type){const base=TYPES[type].n,ex=S.areas.filter(a=>a.name.startsWith(base)).length;return ex?`${base} ${ex+1}`:base}
+function finish(){if(!draft)return;const pts=dedupe(draft.pts);if(pts.length<3){toast('An area needs at least 3 corners');return}
+  snap();const a={id:uid('a'),name:draft.name,type:draft.type,pts,pg:cur};S.areas.push(a);undoDraft={id:a.id,h:hist.length,type:draft.type,name:draft.name,raw:draft.pts.map(p=>p.slice())};draft=null;startPt=null;kbuf='';pendW=null;mode='sel';setMode('sel');select('area',a);persist();if(a.pts.some(p=>sx(p[0])<0||sy(p[1])<0||sx(p[0])>cv.clientWidth||sy(p[1])>cv.clientHeight-70))fit();toast(`${a.name}: ${sf(info(a).area)} sf`)}
+function adjPend(){if(!pendW)return;if(!/^[+-]/.test(kadj)){pendW.bad=false;if(!pendW.diag)pendW.to=[r4(pendW.from[0]+pendW.dir[0]*pendW.len),r4(pendW.from[1]+pendW.dir[1]*pendW.len)];render();return}const d=parseLen(kadj.slice(1))||0,L=r4(pendW.len+(kadj[0]==='-'?-d:d));pendW.bad=!(L>0);if(L>0)pendW.to=[r4(pendW.from[0]+pendW.dir[0]*L),r4(pendW.from[1]+pendW.dir[1]*L)];render()}
+function placeWall(quiet){if(pendW&&kadj&&!/^[+-]/.test(kadj)){const g=d=>d[0]?(d[0]>0?'→':'←'):(d[1]>0?'↓':'↑');toast(`Press ${g(pendW.dir)} to add ${kadj} or ${g([-pendW.dir[0],-pendW.dir[1]])} to subtract it`);return}if(pendW&&pendW.bad){toast('That would make the wall zero or less — change the number');return}kadj='';if(!pendW){if(!quiet&&draft)toast(kbuf?'Press an arrow key to pick the direction, then Enter':'Type a length and press an arrow, then Enter');return}
+  draft.pts.push(pendW.to);pendW=null;kbuf='';const P=draft.pts,z=P[P.length-1];
+  if(P.length>3&&Math.hypot(z[0]-P[0][0],z[1]-P[0][1])<0.011){finish();return}render()}
+function autoStart(){if(startPt)return startPt;const vis=PA().filter(a=>!a.hid);if(!vis.length)return [0,0];const b=bounds(vis);return [Math.ceil(b[2]+8),b[1]]}
+$('#cmdF').addEventListener('submit',e=>{e.preventDefault();const inp=$('#cmd'),v=inp.value.trim();
+  if(!v){if(draft)toast('Press A to close the area');return}let vec;try{vec=parseVec(v)}catch(err){toast(err.message);return}
+  if(!draft){const ty=$('#nType').value,st=autoStart();if(mode!=='draw')setMode('draw');draft={type:ty,name:$('#nName').value.trim()||newName(ty),pts:[st]};startPt=null}
+  draft.pts.push(...walk(draft.pts[draft.pts.length-1],vec).slice(1));inp.value='';
+  const P=draft.pts,l=P[P.length-1];if(P.length>3&&Math.hypot(l[0]-P[0][0],l[1]-P[0][1])<0.011){finish();return}
+  if(P.some(p=>sx(p[0])<0||sy(p[1])<0||sx(p[0])>cv.clientWidth||sy(p[1])>cv.clientHeight-70))fit();else render()});
+$('#cmd').addEventListener('keydown',e=>{if(e.key==='Escape'){draft=null;startPt=null;render()}});
+$('#tSel').onclick=()=>setMode('sel');$('#tDraw').onclick=()=>{select(null);setMode('draw')};
+$('#tLab').onclick=()=>{const b=document.querySelector('[data-tab=labels]');b.click();if(!pend||pend.li==null)armLab(0)};
+$('#tSym').onclick=()=>{document.querySelector('[data-tab=symbols]').click();if(!pend||pend.si==null)armSym(1)};
+function armLab(i,txt){select(null);setMode('lab',{t:txt??LABELS[i],li:txt!=null?null:i})}
+function symAt(F){if(pend.k==='cust'&&!pend.wall){const g=+S.opts.snap;return {x:r4(Math.round(F[0]/g)*g),y:r4(Math.round(F[1]/g)*g),a:0,side:1}}return onWall(pend.w,F[0],F[1],22)}
+function armSym(i){const s=SYMS[i];select(null);setMode('sym',{n:s[0],k:s[1],w:s[2],h:s[3]||-1,si:i})}
+
+$('#bCustom').onclick=()=>{const t=$('#custom').value.trim();if(t)armLab(null,t)};$('#custom').onkeydown=e=>{if(e.key==='Enter')$('#bCustom').click()};
+$('#symPal').onclick=e=>{const b=e.target.closest('[data-s]');if(b)armSym(+b.dataset.s)};
+$('#bFit').onclick=fit;$('#zIn').onclick=()=>zoomAt(1.25,cv.clientWidth/2,cv.clientHeight/2);$('#zOut').onclick=()=>zoomAt(0.8,cv.clientWidth/2,cv.clientHeight/2);
+function reselect(){cur=Math.min(cur,S.pages-1);pageBar();if(!sel)return;if(sel.k==='walls'){const a=S.areas.find(x=>x.id===sel.o.a.id),w=a?sel.o.w.filter(i=>i<a.pts.length):[];sel=a&&w.length>1?{k:'walls',o:{a,w}}:a&&w.length?{k:'wall',o:{a,i:w[0]}}:null;return}if(sel.k==='wall'){const a=S.areas.find(x=>x.id===sel.o.a.id);sel=a&&a.pts.length>sel.o.i?{k:'wall',o:{a,i:sel.o.i}}:null;return}const L=sel.k==='area'?S.areas:sel.k==='lab'?S.labels:S.syms,o=L.find(x=>x.id===sel.o.id);sel=o?{k:sel.k,o}:null}
+let undoDraft=null;
+function undo(){if(!hist.length)return;
+  // undoing a just-closed area reopens it with only the closing wall removed, so Ctrl+Z keeps stepping back one wall at a time
+  const u=undoDraft;undoDraft=null;
+  if(u&&hist.length===u.h&&S.areas.some(a=>a.id===u.id)){fut.push(JSON.stringify(S));S=norm(JSON.parse(hist.pop()));sel=null;
+    const P=u.raw.slice(),l=P[P.length-1];if(P.length>1&&Math.hypot(l[0]-P[0][0],l[1]-P[0][1])<0.011)P.pop();
+    setMode('draw');draft={type:u.type,name:u.name,pts:P};persist();render();panel();toast('Closing wall removed — keep pressing Ctrl+Z to remove more walls');return}
+fut.push(JSON.stringify(S));S=norm(JSON.parse(hist.pop()));reselect();done()}
+function redo(){if(!fut.length)return;draft=null;pendW=null;kadj='';kbuf='';hist.push(JSON.stringify(S));S=norm(JSON.parse(fut.pop()));reselect();done()}
+$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
+let arm=0;$('#bNew').onclick=()=>{if(Date.now()-arm>3000){arm=Date.now();$('#bNew').textContent=dirty?'Unsaved — click again to clear':'Click again to clear';setTimeout(()=>$('#bNew').textContent='New',3000);return}
+  snap();S.areas=[];S.labels=[];S.syms=[];S.pages=1;cur=0;S.meta=Object.assign({},SAMPLE.meta,{company:S.meta.company});sel=null;draft=null;$('#bNew').textContent='New';V={s:12,ox:120,oy:120};done();setDirty(false);toast('Blank sketch — type vectors to begin')};
+$('#bOpen').onclick=()=>$('#fileIn').click();
+$('#fileIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.areas)throw 0;snap();S=norm(j);cur=0;sel=null;draft=null;persist();panel();fit();setDirty(false);toast('Opened '+f.name)}catch(err){toast('That file is not a sketch saved from this tool')}e.target.value=''};
+const fname=ext=>{const ad=(S.meta.address||'').replace(/[^\w\s.-]/g,'').trim().replace(/\s+/g,' ');return (ad?ad+' sketch':'Sketch')+'.'+ext};
+async function give(name,data,url){if(downloads){try{await downloads.save({filename:name,data});toast('Saved '+name);return true}catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='rate_limited'){toast('One moment, then try again');return}}}
+  if(!(window.claude&&claude.use)){try{const bl=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(bl),A=document.createElement('a');A.href=u;A.download=name;document.body.appendChild(A);A.click();A.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Saved '+name);return true}catch(e){}}
+  if(url){const m=$('#modal');if(!m.classList.contains('show'))$('#mImgs').innerHTML='';const i=new Image();i.src=url;i.alt='Exported sketch page';$('#mImgs').appendChild(i);m.classList.add('show')}else{try{await navigator.clipboard.writeText(typeof data==='string'?data:'');toast('Saving is not available here — sketch data copied to clipboard')}catch(e){toast('Saving is not available in this view')}}}
+$('#bSave').onclick=async()=>{if(await give(fname('json'),JSON.stringify(S,null,1)))setDirty(false)};
+$('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(sumRows().map(([l,v])=>`${l}: ${sf(v)} sf`).join('\n'));toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}};
+$('#alist').onclick=e=>{const ey=e.target.closest('[data-eye]');if(ey){const a=S.areas.find(a=>a.id===ey.dataset.eye);snap();a.hid=!a.hid;done();return}
+  const it=e.target.closest('.it');if(!it)return;if(mode!=='sel')setMode('sel');const a=S.areas.find(a=>a.id===it.dataset.id);if((a.pg||0)!==cur)goPage(a.pg||0);select('area',a)};
+let typing=0;const live=(el,fn)=>{el.addEventListener('input',()=>{if(!sel)return;if(!typing){snap();typing=1}fn(el.value);persist();render();if(sel.k==='area')panel()});el.addEventListener('blur',()=>{typing=0;panel()})};
+live($('#sName'),v=>sel.o.name=v);live($('#lTxt'),v=>sel.o.t=v||' ');
+$('#sPg').onchange=e=>{const a=sel.o,to=+e.target.value,r=riders(a);snap();a.pg=to;r.lab.forEach(x=>x.pg=to);r.sy.forEach(x=>x.pg=to);goPage(to);select('area',a);persist();toast(`Moved ${a.name} to page ${to+1}`)};
+$('#sType').onchange=e=>{snap();sel.o.type=e.target.value;done()};
+$('#lSize').onchange=e=>{snap();sel.o.z=+e.target.value;done()};$('#lRot').onclick=()=>{snap();sel.o.r=sel.o.r?0:1;done()};
+$('#yW').onchange=e=>{const v=parseLen(e.target.value.trim());if(!(v>0.5)){toast('Enter a width in feet');return}snap();sel.o.w=r4(v);done()};
+$('#ySide').onclick=()=>{snap();sel.o.side=-(sel.o.side||1);done()};$('#yHinge').onclick=()=>{snap();sel.o.h=-(sel.o.h||-1);done()};
+$('#sApply').onclick=()=>{const a=sel.o;let vec;try{vec=parseVec($('#sVec').value)}catch(err){$('#sWarn').textContent=err.message;return}
+  const w=walk(a.pts[0],vec),pts=dedupe(w);if(pts.length<3){$('#sWarn').textContent='Need at least 3 corners';return}
+  const l=w[w.length-1],g=Math.hypot(l[0]-a.pts[0][0],l[1]-a.pts[0][1]);snap();a.pts=pts;done();if(g>0.011)toast(`Vectors were off by ${fmtLen(g)} at the start; closed with a straight wall`)};
+// things that ride along with an area: labels inside it, symbols on its walls
+function riders(a){const lab=S.labels.filter(l=>(l.pg||0)===(a.pg||0)&&inside(fl(a.pts),l.x,l.y)),sy=S.syms.filter(y=>(y.pg||0)===(a.pg||0)&&a.pts.some((p,i)=>{const q=a.pts[(i+1)%a.pts.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(!L)return false;const t=((y.x-p[0])*(q[0]-p[0])+(y.y-p[1])*(q[1]-p[1]))/L/L;return t>-0.01&&t<1.01&&Math.abs((y.x-p[0])*(q[1]-p[1])-(y.y-p[1])*(q[0]-p[0]))/L<0.05}));return {lab,sy}}
+$('#sDup').onclick=()=>{const a=sel.o,b=bounds([a]),dx=Math.ceil(b[2]-b[0])+6;snap();const n={id:uid('a'),name:a.name+' copy',type:a.type,pg:a.pg||0,pts:a.pts.map(p=>keepB(p,r4(p[0]+dx),p[1]))};S.areas.push(n);select('area',n);done()};
+function xform(fn,flip){const a=sel.o,b=bounds([a]),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,F=p=>{const r=fn(p[0]-cx,p[1]-cy);return [r4(cx+r[0]),r4(cy+r[1])]},{lab,sy}=riders(a);snap();
+  a.pts=a.pts.map(p=>{const r=F(p);return p[2]?[r[0],r[1],flip?-p[2]:p[2]]:r});for(const l of lab)[l.x,l.y]=F([l.x,l.y]);
+  for(const y of sy){const ra=(y.a||0)*Math.PI/180,u=[Math.cos(ra),Math.sin(ra)],v=[-u[1],u[0]],p0=F([y.x,y.y]),p1=F([y.x+u[0],y.y+u[1]]),p2=F([y.x+v[0]*(y.side||1),y.y+v[1]*(y.side||1)]),na=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
+    y.x=p0[0];y.y=p0[1];y.a=r4(na*180/Math.PI);y.side=Math.sign(-Math.sin(na)*(p2[0]-p0[0])+Math.cos(na)*(p2[1]-p0[1]))||1}done()}
+$('#sRot').onclick=()=>xform((x,y)=>[-y,x]);$('#sFlip').onclick=()=>xform((x,y)=>[-x,y],true);
+function setBul(a,i,h){const p=a.pts[i];a.pts[i]=h?[p[0],p[1],r4(h)]:[p[0],p[1]]}
+function setWall(){const {a,i}=sel.o,n=a.pts.length,p=a.pts[i].slice(),q=a.pts[(i+1)%n].slice(),L=Math.hypot(q[0]-p[0],q[1]-p[1]),v=parseLen($('#wL').value.trim().replace(/ft$/i,''));
+  if(!(v>0)){$('#wWarn').textContent='Enter a length in feet, like 20.5 or 20\'6';return}if(Math.abs(v-L)<1e-4)return;
+  const u=[(q[0]-p[0])/L,(q[1]-p[1])/L],d=v-L,end=$('#wKeep').value==='end',sh=end?-d:d,pr=(x,y)=>(x-p[0])*u[0]+(y-p[1])*u[1],hit=(x,y)=>end?pr(x,y)<=1e-6:pr(x,y)>=L-1e-6,r=riders(a);
+  snap();a.pts=a.pts.map(w=>hit(w[0],w[1])?keepB(w,r4(w[0]+u[0]*sh),r4(w[1]+u[1]*sh)):w);
+  for(const o of [...r.lab,...r.sy])if(hit(o.x,o.y)){o.x=r4(o.x+u[0]*sh);o.y=r4(o.y+u[1]*sh)}
+  done();if(selfCross(a.pts))toast('That change makes walls cross — press Ctrl+Z to undo');else toast(`Wall set to ${fmtLen(v)} · ${a.name} is now ${sf(info(a).area)} sf`)}
+$('#wApply').onclick=setWall;$('#wDel').onclick=()=>{if(sel&&sel.k==='wall')openWall()};
+const applyCurve=v=>{if(!sel||sel.k!=='wall')return;const {a,i}=sel.o,p=a.pts[i],q=a.pts[(i+1)%a.pts.length],c=Math.hypot(q[0]-p[0],q[1]-p[1]);if(isNaN(v)){toast('Enter the bulge in feet, like 3 or -2.5');return}
+  if(Math.abs(v)>c/2+1e-6){toast(`The most a ${fmtLen(c)} wall can bulge is half its length, ${fmtLen(c/2)} (a half circle)`);v=Math.sign(v)*c/2}snap();setBul(a,i,v*outSign(a));done();toast(v?`Curved · ${a.name} is now ${sf(info(a).area)} sf`:'Wall straightened')};
+$('#wCApply').onclick=()=>{const t=$('#wC').value.trim(),neg=t.startsWith('-');applyCurve((neg?-1:1)*parseLen(t.replace(/^[-+]/,'').replace(/ft$/i,'')||'0'))};
+$('#wC').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#wCApply').click()}};$('#wStr').onclick=()=>applyCurve(0);$('#wL').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();setWall()}};
+$('#yPre').onclick=e=>{const b=e.target.closest('[data-w]');if(!b||!sel||sel.k!=='sym')return;snap();sel.o.w=+b.dataset.w;done()};
+// deleting a wall opens the area back up: the walls on either side become the ends of an unfinished outline in the wall tool
+const SW=()=>sel&&(sel.k==='wall'?{a:sel.o.a,w:[sel.o.i]}:sel.k==='walls'?sel.o:null);
+function wallSyms(a,w){const n=a.pts.length;return S.syms.filter(y=>(y.pg||0)===(a.pg||0)&&w.some(i=>{const p=a.pts[i],q=a.pts[(i+1)%n],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(!L)return false;const t=((y.x-p[0])*(q[0]-p[0])+(y.y-p[1])*(q[1]-p[1]))/L/L;return t>-0.01&&t<1.01&&Math.abs((y.x-p[0])*(q[1]-p[1])-(y.y-p[1])*(q[0]-p[0]))/L<0.05}))}
+function wallVerts(a,w){const n=a.pts.length,v=new Set();w.forEach(i=>{v.add(i);v.add((i+1)%n)});return v}
+function afterMove(a){const n0=a.pts.length,np=dedupe(a.pts);let msg='';if(np.length!==n0){a.pts=np;sel={k:'area',o:a};msg='Walls that shrank to nothing or lined up were merged'}if(selfCross(a.pts))msg='Walls now cross each other — press Ctrl+Z to undo';return msg}
+function moveWalls(a,w,dx,dy){const vs=wallVerts(a,w),ys=wallSyms(a,w);snap();a.pts=a.pts.map((p,i)=>vs.has(i)?keepB(p,r4(p[0]+dx),r4(p[1]+dy)):p);ys.forEach(y=>{y.x=r4(y.x+dx);y.y=r4(y.y+dy)});
+  const msg=afterMove(a);done();toast(msg||`Moved ${fmtLen(Math.hypot(dx,dy))} · ${a.name} is now ${sf(info(a).area)} sf`)}
+$('#selMove').onclick=e=>{const b=e.target.closest('[data-mv]'),W=SW();if(!b||!W)return;const [ux,uy]=b.dataset.mv.split(',').map(Number),t=$('#mvD').value.trim().replace(/ft$/i,''),v=t?parseLen(t):+S.opts.snap;if(!(v>0)){toast('Enter a distance in feet, like 4 or 2\'6');return}moveWalls(W.a,W.w,ux*v,uy*v)};
+function openWall(){const {a,i}=sel.o,n=a.pts.length;if(n<3)return;snap();const P=[];for(let k=1;k<=n;k++)P.push(a.pts[(i+k)%n].slice());const l=P[P.length-1];if(l.length>2)l.length=2;
+  S.areas=S.areas.filter(x=>x!==a);sel=null;setMode('draw');draft={type:a.type,name:a.name,pts:P};persist();render();panel();
+  toast(`Wall removed — ${a.name} is open. Draw new walls, then close it (A or reach the start). Esc then Ctrl+Z restores the original.`)}
+function del(){if(!sel)return;if(sel.k==='wall'){openWall();return}if(sel.k==='walls'){toast('Select a single wall to delete it');return}snap();if(sel.k==='area')S.areas=S.areas.filter(a=>a!==sel.o);else if(sel.k==='lab')S.labels=S.labels.filter(a=>a!==sel.o);else S.syms=S.syms.filter(a=>a!==sel.o);sel=null;done()}
+$('#sDel').onclick=del;$('#lDel').onclick=del;$('#yDel').onclick=del;
+for(const el of document.querySelectorAll('[data-m]'))el.addEventListener('input',()=>{S.meta[el.dataset.m]=el.value;setDirty(true);persist();$('#addrTop').textContent=[S.meta.address,S.meta.city].filter(Boolean).join(', ')});
+$('#oSnap').onchange=e=>{S.opts.snap=+e.target.value;persist()};$('#oUnit').onchange=e=>{S.opts.unit=e.target.value;done()};$('#oAng').onchange=e=>{S.opts.ang=+e.target.value;persist()};
+$('#oGrid').onchange=e=>{S.opts.grid=+e.target.value;done()};$('#oPc').onchange=e=>{S.opts.pieces=e.target.checked;done()};$('#oCol').onchange=e=>{S.opts.color=e.target.checked;persist()};$('#oHdr').onchange=e=>{S.opts.hdr=e.target.checked;persist()};$('#oNlc').onchange=e=>{S.opts.nlc=e.target.checked;persist()};
+$('#mClose').onclick=()=>$('#modal').classList.remove('show');
+
+/* ---------- pointer ---------- */
+const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+function hitLab(x,y){const LL=PL();for(let i=LL.length-1;i>=0;i--){const l=LL[i],fs=labFs(V,l),L=labLines(l),w=(Math.max(...L.map(s=>s.length))*fs*.56+10)/2,h=(L.length*fs*1.15+6)/2,[W,H]=l.r?[h,w]:[w,h];if(Math.abs(sx(l.x)-x)<=W&&Math.abs(sy(l.y)-y)<=H)return l}return null}
+function hitSym(F){const YY=PS();for(let i=YY.length-1;i>=0;i--){const y=YY[i],ra=(y.a||0)*Math.PI/180,dx=F[0]-y.x,dy=F[1]-y.y,u=dx*Math.cos(ra)+dy*Math.sin(ra),v=(-dx*Math.sin(ra)+dy*Math.cos(ra))*(y.side||1),pad=6/V.s;
+  if(y.k==='cust'){const hh=(y.bh||1)*y.w/(y.bw||y.w)/2;if(Math.abs(u)<=y.w/2+pad&&Math.abs(v)<=hh+pad)return y;continue}
+  if(Math.abs(u)<=y.w/2+pad&&v>=-pad-0.3&&v<=(/^(door|bif)/.test(y.k)?y.w*.8:0.4)+pad)return y}return null}
+function hitArea(F){const c=PA().filter(a=>!a.hid&&inside(fl(a.pts),F[0],F[1]));return c.sort((a,b)=>Math.abs(sarea(a.pts))-Math.abs(sarea(b.pts)))[0]||null}
+const dist=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},mid=()=>{const [a,b]=[...ptrs.values()];return [(a[0]+b[0])/2,(a[1]+b[1])/2]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const [x,y]=pos(e);ptrs.set(e.pointerId,[x,y]);
+  if(ptrs.size===2){drag={pinch:1,v:{...V},d0:dist(),c0:mid()};return}
+  if(e.button===1){drag={pan:1,x,y,v:{...V}};return}
+  const F=[fx(x),fy(y)];
+  if(mode==='draw'){const p=drawPt(F);
+    if(draft&&draft.pts.length>2&&Math.hypot(sx(p[0])-sx(draft.pts[0][0]),sy(p[1])-sy(draft.pts[0][1]))<10){finish();return}
+    if(!draft){const ty=$('#nType').value;draft={type:ty,name:$('#nName').value.trim()||newName(ty),pts:[[p[0],p[1]]]}}else draft.pts.push([p[0],p[1]]);render();return}
+  if(mode==='lab'&&pend){const g=+S.opts.snap;snap();const l={id:uid('l'),x:r4(Math.round(F[0]/g)*g),y:r4(Math.round(F[1]/g)*g),t:pend.t,z:1,pg:cur};S.labels.push(l);setMode('sel');select('lab',l);persist();return}
+  if(mode==='sym'&&pend){const w=symAt(F);if(!w){toast('Click on a wall to place it');return}snap();const s={id:uid('s'),k:pend.k,w:pend.w,h:pend.h,...w,pg:cur};if(pend.k==='cust')Object.assign(s,{n:pend.n,bw:pend.bw,bh:pend.bh,wall:pend.wall,h:1,sh:JSON.parse(JSON.stringify(pend.sh))});S.syms.push(s);setMode('sel');select('sym',s);persist();return}
+  if(sel&&(sel.k==='area'||sel.k==='wall')){const A0=sel.k==='wall'?sel.o.a:sel.o,vi=A0.pts.findIndex(p=>Math.abs(sx(p[0])-x)<9&&Math.abs(sy(p[1])-y)<9);if(vi>=0){drag={vi,a:A0};return}}
+  const l=hitLab(x,y);if(l){select('lab',l);drag={lab:l,f0:F,o:[l.x,l.y]};return}
+  const s=hitSym(F);if(s){select('sym',s);drag={sym:s,f0:F,o:[s.x,s.y]};return}
+  if(e.shiftKey&&mode==='sel'){const wl=nearWall(F[0],F[1],9);if(wl){const a=wl.a,i=a.pts.indexOf(wl.p),c0=SW(),w=c0&&c0.a===a?[...c0.w]:[],j=w.indexOf(i);if(j>=0)w.splice(j,1);else w.push(i);
+    if(!w.length)select(null);else if(w.length===1)select('wall',{a,i:w[0]});else select('walls',{a,w});return}}
+  if(sel&&sel.k==='walls'){const wl=nearWall(F[0],F[1],9);if(wl&&wl.a===sel.o.a&&sel.o.w.includes(wl.a.pts.indexOf(wl.p))){const a=sel.o.a;drag={mvw:{a,vs:wallVerts(a,sel.o.w),orig:a.pts.map(p=>p.slice()),f0:F,ys:wallSyms(a,sel.o.w).map(y=>[y,y.x,y.y]),dx:0,dy:0}};return}}
+  {const wl=nearWall(F[0],F[1],9);if(wl&&sel&&sel.k==='wall'&&sel.o.a===wl.a&&sel.o.i===wl.a.pts.indexOf(wl.p)){drag={bend:sel.o};return}}
+  {const wl=nearWall(F[0],F[1],7);if(wl){const a=wl.a,i=a.pts.indexOf(wl.p);select('wall',{a,i});const r=riders(a);drag={a,f0:F,orig:a.pts.map(p=>p.slice()),rl:r.lab.map(l=>[l,l.x,l.y]),rs:r.sy.map(y=>[y,y.x,y.y])};return}}
+  const a=hitArea(F);if(a){select('area',a);const r=riders(a);drag={a,f0:F,orig:a.pts.map(p=>p.slice()),rl:r.lab.map(l=>[l,l.x,l.y]),rs:r.sy.map(y=>[y,y.x,y.y])};return}
+  const p=snapPt(F[0],F[1]);if(p[2]){startPt=[p[0],p[1]];select(null);toast('Start point set — type vectors to draw from here');return}
+  startPt=null;if(sel)select(null);drag={pan:1,x,y,v:{...V}}});
+cv.addEventListener('pointermove',e=>{const [x,y]=pos(e);if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[x,y]);const F=[fx(x),fy(y)],g=+S.opts.snap;
+  if(drag&&drag.pinch&&ptrs.size===2){const k=dist()/drag.d0,c=mid(),s=cl(drag.v.s*k,2,120);V.s=s;V.ox=c[0]-(drag.c0[0]-drag.v.ox)*s/drag.v.s;V.oy=c[1]-(drag.c0[1]-drag.v.oy)*s/drag.v.s;render();return}
+  if(!drag){if(mode==='draw'){hov=drawPt(F);render()}else if(mode==='lab'||mode==='sym'){hov=F;render()}return}
+  if(drag.pan){V.ox=drag.v.ox+x-drag.x;V.oy=drag.v.oy+y-drag.y;render();return}
+  const mv=()=>{if(!drag.moved){snap();drag.moved=1}};
+  if(drag.mvw){const m=drag.mvw,dx=Math.round((F[0]-m.f0[0])/g)*g,dy=Math.round((F[1]-m.f0[1])/g)*g;if(dx===m.dx&&dy===m.dy)return;mv();m.dx=dx;m.dy=dy;
+    m.a.pts=m.orig.map((p,i)=>m.vs.has(i)?keepB(p,r4(p[0]+dx),r4(p[1]+dy)):p);for(const [y,ox,oy] of m.ys){y.x=r4(ox+dx);y.y=r4(oy+dy)}render();panel();return}
+  if(drag.bend){const {a,i}=drag.bend,p=a.pts[i],q=a.pts[(i+1)%a.pts.length],c=Math.hypot(q[0]-p[0],q[1]-p[1]),nx=-(q[1]-p[1])/c,ny=(q[0]-p[0])/c,g=+S.opts.snap;
+    let h=(F[0]-(p[0]+q[0])/2)*nx+(F[1]-(p[1]+q[1])/2)*ny;h=cl(Math.round(h/g)*g,-c/2,c/2);if(Math.abs(h)<g/2)h=0;if(h===bul(p))return;mv();setBul(a,i,h);render();panel();return}
+  if(drag.vi!=null){const p=snapPt(F[0],F[1],drag.a);if(p[0]===drag.a.pts[drag.vi][0]&&p[1]===drag.a.pts[drag.vi][1])return;mv();drag.a.pts[drag.vi]=keepB(drag.a.pts[drag.vi],p[0],p[1]);render();panel();return}
+  if(drag.lab){const nx=r4(drag.o[0]+Math.round((F[0]-drag.f0[0])/g)*g),ny=r4(drag.o[1]+Math.round((F[1]-drag.f0[1])/g)*g);if(nx===drag.lab.x&&ny===drag.lab.y)return;mv();drag.lab.x=nx;drag.lab.y=ny;render();return}
+  if(drag.sym&&drag.sym.k==='cust'&&!drag.sym.wall){const nx=r4(drag.o[0]+Math.round((F[0]-drag.f0[0])/g)*g),ny=r4(drag.o[1]+Math.round((F[1]-drag.f0[1])/g)*g);if(nx===drag.sym.x&&ny===drag.sym.y)return;mv();drag.sym.x=nx;drag.sym.y=ny;render();return}
+  if(drag.sym){const w=onWall(drag.sym.w,F[0],F[1],30);if(!w||(w.x===drag.sym.x&&w.y===drag.sym.y&&w.a===drag.sym.a))return;mv();Object.assign(drag.sym,{x:w.x,y:w.y,a:w.a});render();return}
+  if(drag.a){let dx=F[0]-drag.f0[0],dy=F[1]-drag.f0[1],best=null,bd=12/V.s;
+    for(const o of drag.orig)for(const a of PA()){if(a===drag.a||a.hid)continue;for(const q of a.pts){const d=Math.hypot(o[0]+dx-q[0],o[1]+dy-q[1]);if(d<bd){bd=d;best=[q[0]-o[0],q[1]-o[1]]}}}
+    if(best){dx=best[0];dy=best[1]}else{dx=Math.round(dx/g)*g;dy=Math.round(dy/g)*g}
+    if(!dx&&!dy&&!drag.moved)return;mv();drag.a.pts=drag.orig.map(p=>keepB(p,r4(p[0]+dx),r4(p[1]+dy)));
+    for(const [l,ox,oy] of drag.rl){l.x=r4(ox+dx);l.y=r4(oy+dy)}for(const [s,ox,oy] of drag.rs){s.x=r4(ox+dx);s.y=r4(oy+dy)}render()}});
+const up=e=>{ptrs.delete(e.pointerId);if(drag&&drag.mvw&&drag.moved){const msg=afterMove(drag.mvw.a);toast(msg||`${drag.mvw.a.name} is now ${sf(info(drag.mvw.a).area)} sf`)}if(drag&&drag.vi!=null&&drag.moved)drag.a.pts=dedupe(drag.a.pts);if(drag&&drag.moved){persist();panel()}if(ptrs.size<2)drag=null;render()};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',()=>{hov=null;if(mode!=='sel')render()});
+cv.addEventListener('dblclick',e=>{if(mode==='draw'&&draft){draft.pts.pop();finish();return}if(sel&&sel.k==='lab'){$('#lTxt').focus();$('#lTxt').select()}if(sel&&sel.k==='wall'){$('#wL').focus();$('#wL').select()}});
+let wAcc=0,wLast=0;
+cv.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=pos(e);
+  if(sel&&sel.k==='wall'&&mode==='sel'){const wl=nearWall(fx(x),fy(y),Date.now()-wLast<1500?160:40);if(wl&&wl.a===sel.o.a&&wl.a.pts.indexOf(wl.p)===sel.o.i){wAcc+=e.deltaY;if(Math.abs(wAcc)<40)return;
+    const {a,i}=sel.o,p=a.pts[i],q=a.pts[(i+1)%a.pts.length],c=Math.hypot(q[0]-p[0],q[1]-p[1]),g=+S.opts.snap,step=-Math.sign(wAcc)*g*outSign(a);wAcc=0;
+    const h=cl(r4(bul(p)+step),-c/2,c/2);if(h===bul(p))return;if(Date.now()-wLast>900)snap();wLast=Date.now();setBul(a,i,Math.abs(h)<g/2?0:h);persist();render();panel();return}}
+zoomAt(Math.exp(-e.deltaY*0.0015),x,y)},{passive:false});
+document.addEventListener('keydown',e=>{const tg=e.target.tagName,k=e.key.toLowerCase();
+  if($('#symEd').classList.contains('show')){if(e.key==='Escape')$('#eCancel').click();else if((e.ctrlKey||e.metaKey)&&k==='z'&&tg!=='INPUT'){e.preventDefault();$('#eUndo').click()}return}
+  // Ctrl+Z / Ctrl+Y work everywhere except while editing text in a field that has text in it
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&(k==='z'||k==='y')){const fld=tg==='TEXTAREA'||(tg==='INPUT'&&e.target.type!=='checkbox');
+    if(!fld||(e.target.id==='cmd'&&!e.target.value)){e.preventDefault();if(e.target.blur&&fld)e.target.blur();const re=k==='y'||e.shiftKey;
+      if(!re&&draft){if(kadj){kadj='';adjPend();return}if(pendW)pendW=null;else if(kbuf)kbuf='';else{draft.pts.pop();if(!draft.pts.length)draft=null}render();return}
+      re?redo():undo();if(!re&&!hist.length)toast('Nothing to undo');return}}
+  if((e.ctrlKey||e.metaKey)&&k==='s'){e.preventDefault();$('#bSave').click();return}
+  if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
+  if(mode==='draw'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    if(pendW&&(e.key==='+'||e.key==='-')){e.preventDefault();if(pendW.diag){toast('For a diagonal wall, type a number and press the arrow for the side to change');return}kadj=e.key;adjPend();return}
+    if(/^[0-9.'"]$/.test(e.key)){e.preventDefault();if(pendW){kadj+=e.key;adjPend();return}pendW=null;kadj='';kbuf+=e.key;render();return}
+    if(e.key==='Backspace'){e.preventDefault();if(kadj){kadj=kadj.slice(0,-1);adjPend();return}if(pendW)pendW=null;else if(kbuf)kbuf=kbuf.slice(0,-1);else if(draft){draft.pts.pop();if(!draft.pts.length)draft=null}render();return}
+    if(e.key==='Enter'){e.preventDefault();placeWall();return}
+    if(k==='a'){e.preventDefault();if(pendW)placeWall(true);if(draft&&draft.pts.length>=3)finish();else toast('Draw at least two walls before closing');return}
+    const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+    if(dir){e.preventDefault();
+      if(!draft){const ty=$('#nType').value;draft={type:ty,name:$('#nName').value.trim()||newName(ty),pts:[autoStart()]};startPt=null}
+      if(pendW&&kadj&&!/^[+-]/.test(kadj)){const d=parseLen(kadj);if(!(d>0)){kadj='';adjPend();return}
+        const same=dir[0]===pendW.dir[0]&&dir[1]===pendW.dir[1],opp=dir[0]===-pendW.dir[0]&&dir[1]===-pendW.dir[1];
+        // the number is added to the previewed wall in the arrow's direction: same way lengthens, opposite shortens, sideways makes it a diagonal
+        const vx=r4(pendW.to[0]-pendW.from[0]+dir[0]*d),vy=r4(pendW.to[1]-pendW.from[1]+dir[1]*d);
+        if(!pendW.diag&&opp&&!(pendW.len-d>1e-6)){toast(`Taking ${fmtLen(d)} off would leave nothing — type a smaller number`);return}
+        if(Math.hypot(vx,vy)<1e-6){toast('That would leave no wall — type a different number');return}
+        pendW.to=[r4(pendW.from[0]+vx),r4(pendW.from[1]+vy)];pendW.diag=!!(vx&&vy);
+        if(!pendW.diag){pendW.dir=[Math.sign(vx),Math.sign(vy)];pendW.len=r4(Math.abs(vx||vy))}kadj='';render();return}
+      if(kadj&&/^[+-]/.test(kadj)&&pendW&&!pendW.bad)kbuf=String(r4(Math.hypot(pendW.to[0]-pendW.from[0],pendW.to[1]-pendW.from[1])));
+      let v=parseLen(kbuf);const typed=v>0;
+      // same arrow again with no number: keep stepping from the previewed end
+      const from=(!typed&&pendW&&!pendW.typed&&pendW.dir[0]===dir[0]&&pendW.dir[1]===dir[1])?pendW.to:draft.pts[draft.pts.length-1];
+      if(!typed){const ax=dir[0]?0:1,sg=dir[ax],gap=c=>(c[ax]-from[ax])*sg,st=draft.pts[0];v=0;
+        if(Math.abs(st[1-ax]-from[1-ax])<1e-6&&gap(st)>1e-6)v=gap(st);
+        else{const ahead=[...PA().flatMap(a=>a.pts),...draft.pts].map(gap).filter(g=>g>1e-6);if(ahead.length)v=Math.min(...ahead)}
+        if(!(v>0)){toast('Nothing to line up with in that direction — type a length first');return}}
+      kadj='';const to=[r4(from[0]+dir[0]*v),r4(from[1]+dir[1]*v)];pendW={dir,to,typed,from,len:v};
+      if(sx(to[0])<20||sy(to[1])<20||sx(to[0])>cv.clientWidth-20||sy(to[1])>cv.clientHeight-80){const keep=pendW;fit();pendW=keep}render();return}}
+  if(e.key==='Escape'&&mode==='sel'&&kbuf){kbuf='';render();return}
+  if(e.key==='Escape'){if(kadj){kadj='';adjPend();return}kbuf='';if(pendW){pendW=null;render();return}if(draft){draft=null;render()}else{setMode('sel');select(null)}return}
+  {const W=mode==='sel'&&SW();if(W&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    if(/^[0-9.'"]$/.test(e.key)){e.preventDefault();kbuf+=e.key;render();return}
+    if(e.key==='Backspace'&&kbuf){e.preventDefault();kbuf=kbuf.slice(0,-1);render();return}
+    const dr={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+    if(dr){e.preventDefault();const v=kbuf?parseLen(kbuf):+S.opts.snap*(e.shiftKey?10:1);kbuf='';if(!(v>0)){toast('Type a distance in feet, then an arrow key');render();return}moveWalls(W.a,W.w,dr[0]*v,dr[1]*v);return}}}
+  if(k==='v')setMode('sel');else if(k==='w'){select(null);setMode('draw')}else if(k==='l')$('#tLab').click();else if(k==='s')$('#tSym').click();else if(k==='r'&&sel&&(sel.k==='sym'||sel.k==='lab')){snap();if(sel.k==='sym')sel.o.a=r4(((sel.o.a||0)+90)%360);else sel.o.r=sel.o.r?0:1;done()}else if(k==='f')fit();else if(k==='c')center();else if(e.key==='PageDown'){e.preventDefault();goPage(cur+1)}else if(e.key==='PageUp'){e.preventDefault();goPage(cur-1)}
+  else if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();del()}
+  else if(sel&&e.key.startsWith('Arrow')){e.preventDefault();const g=+S.opts.snap*(e.shiftKey?10:1),d={ArrowLeft:[-g,0],ArrowRight:[g,0],ArrowUp:[0,-g],ArrowDown:[0,g]}[e.key];snap();
+    const mvp=o=>{o.x=r4(o.x+d[0]);o.y=r4(o.y+d[1])};if(sel.k==='wall')sel={k:'area',o:sel.o.a};if(sel.k==='area'){const r=riders(sel.o);sel.o.pts=sel.o.pts.map(p=>keepB(p,r4(p[0]+d[0]),r4(p[1]+d[1])));r.lab.forEach(mvp);r.sy.forEach(mvp)}else mvp(sel.o);done()}
+  else if(/^[udlrnew0-9]$/.test(k)&&!e.ctrlKey&&!e.metaKey)$('#cmd').focus()});
+
+/* ---------- export (RapidSketch-style page) ---------- */
+const af=v=>{const r=Math.round(v*100)/100;return (Number.isInteger(r)?String(r):r.toFixed(2))+' ft²'};
+const ftx=v=>String(Math.round(v*100)/100)+'ft';
+const PW=1700,PH=2200,PM=105,TW=PW-2*PM,AF='Arial,Helvetica,sans-serif';
+const isL=a=>['gla','opn'].includes(TYPES[a.type].cat),isB=a=>['bsmt','bfin'].includes(TYPES[a.type].cat);
+function tables(pg){const vis=S.areas.filter(a=>!a.hid&&(a.pg||0)===pg),Lv=vis.filter(isL),Nv=vis.filter(a=>!isL(a)),calcA=[...Lv,...Nv.filter(isB),...(S.opts.nlc?Nv.filter(a=>!isB(a)):[])];
+  const liv=Lv.map(a=>[a.name,(TYPES[a.type].cat==='opn'?-1:1)*info(a).area]),non=Nv.map(a=>[a.name,info(a).area]),calc=[];
+  for(const a of calcA){calc.push(['g',a.name+(TYPES[a.type].cat==='opn'?' (subtract)':'')]);info(a).pcs.forEach((p,k)=>{if(p.arc){calc.push(['p',k+1,p.c,p.rise,p.f,p.area]);return}const tri=Math.abs(p.a)<1e-6||Math.abs(p.b)<1e-6,w=tri?Math.max(p.a,p.b):(p.a+p.b)/2;calc.push(['p',k+1,w,p.h,tri?0.5:1,p.area])})}
+  return {vis,liv,non,calc}}
+const totalLiv=()=>S.areas.filter(a=>!a.hid&&isL(a)).reduce((s,a)=>s+(TYPES[a.type].cat==='opn'?-1:1)*info(a).area,0);
+// plan the pages: when a page's calculations would squeeze the drawing, they move to their own page(s)
+function planPages(){const jobs=[];const CAP=Math.floor((PH-PM-60-(PM+70))/34)-1;
+  for(let pg=0;pg<S.pages;pg++){const t=tables(pg);if(!t.vis.length)continue;const full=Math.max(t.liv.length+t.non.length+3,t.calc.length+1);
+    if(full<=14){jobs.push({k:'sheet',pg,t,split:false});continue}
+    jobs.push({k:'sheet',pg,t,split:true});for(let i=0;i<t.calc.length;i+=CAP)jobs.push({k:'calc',pg,rows:t.calc.slice(i,i+CAP),cont:i>0})}
+  return jobs}
+function frame(title){return `<rect width="${PW}" height="${PH}" fill="#fff"/><rect x="${PM}" y="${PM}" width="${TW}" height="36" fill="#000"/><text x="${PW/2}" y="${PM+26}" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="${AF}">${title}</text>`+
+  `<text x="${PM}" y="${PH-PM+20}" font-size="19" fill="#999" font-family="${AF}">${esc(S.meta.company)}</text><text x="${PM+TW}" y="${PH-PM+20}" text-anchor="end" font-size="17" fill="#999" font-family="${AF}">Measured per ANSI Z765-2021</text><text x="${PW/2}" y="${PH-PM+20}" text-anchor="middle" font-size="15" fill="#aaa" font-family="${AF}">Appraisal Sketch © 2026 Sorenson Appraisal Service</text>`}
+const cell={hdr:(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000"/>`,gray:(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d9d9d9"/>`,
+  t:(x,y,s,fs,o={})=>`<text x="${x}" y="${y}" font-size="${fs}" font-family="${AF}"${o.end?' text-anchor="end"':''}${o.b?' font-weight="700"':''} fill="${o.c||'#111'}">${s}</text>`};
+function calcRows(rows,x0,w,top,rh,fs,head){let g='',alt=0;const c1=x0+w*.34,c2=x0+w*.6,c3=x0+w*.8,c4=x0+w-8,BL=i=>(top+i*rh+rh*.74).toFixed(1);
+  g+=cell.hdr(x0,top,w,rh)+cell.t(x0+6,BL(0),head,fs,{b:1,c:'#fff'});
+  rows.forEach((r,j)=>{const i=j+1,y=top+i*rh;if(r[0]==='g'){alt=0;g+=cell.t(x0+6,BL(i),esc(r[1]),fs,{b:1});return}if(!(alt++%2))g+=cell.gray(x0,y,w,rh);
+    g+=cell.t(x0+10,BL(i),'P'+r[1],fs*.8,{c:'#666'})+cell.t(c1,BL(i),ftx(r[2])+' x',fs,{end:1})+cell.t(c2,BL(i),ftx(r[3])+' x',fs,{end:1})+cell.t(c3,BL(i),r[4].toFixed(2)+' =',fs,{end:1})+cell.t(c4,BL(i),af(r[5]),fs,{end:1})});return g}
+function buildPage(job,pi,pn){const M=S.meta,pgTxt=pn>1?` — Page ${pi+1} of ${pn}`:'';
+  if(job.k==='calc'){let g=frame(`Area Calculation${job.cont?' (continued)':''}${pgTxt}`);const top=PM+70,rh=34,n=job.rows.length+1;
+    g+=calcRows(job.rows,PM,TW,top,rh,23,'Area Calculation');g+=`<rect x="${PM}" y="${top}" width="${TW}" height="${n*rh}" fill="none" stroke="#000" stroke-width="2"/>`;
+    return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}" viewBox="0 0 ${PW} ${PH}">${g}</svg>`}}
+  const {t,pg}=job,lw=Math.round(TW*.47),rx=PM+lw,RW=TW-lw;let g=frame('Sketch'+pgTxt),n,rh,fs;
+  if(job.split){n=Math.max(t.liv.length,t.non.length)+2;rh=34;fs=23}else{n=Math.max(t.liv.length+t.non.length+3,t.calc.length+1);rh=Math.max(22,Math.min(36,880/n));fs=rh*.66}
+  const tH=n*rh,tTop=PH-PM-40-tH,BL=i=>(tTop+i*rh+rh*.74).toFixed(1),Y=i=>tTop+i*rh;
+  let top=PM+90;if(S.opts.hdr){const f=[['Property',[M.address,M.city].filter(Boolean).join(', ')],['Borrower',M.borrower],['Client',M.client],['File #',M.file]].filter(x=>x[1]);
+    g+=`<text x="${PM}" y="${PM+72}" font-size="22" font-family="${AF}" fill="#111">${f.map(([l,v])=>`<tspan font-weight="700">${l}: </tspan><tspan>${esc(v)}     </tspan>`).join('')}</text>`;top+=40}
+  const bot=tTop-130,b=bounds(t.vis);b[3]+=4;b[1]-=1;const w=Math.max(b[2]-b[0],10),h=Math.max(b[3]-b[1],10);
+  const s=Math.min((TW-120)/w,(bot-top)/h,40),T={s,ox:PW/2-(b[0]+w/2)*s,oy:(top+bot)/2-(b[1]+h/2)*s};g+=scene(T,{exp:1,pieces:S.opts.pieces,pg});
+  const want=280/s,sbl=[5,10,15,20,25,30,40,50,75,100,150,200].reduce((p,c)=>Math.abs(c-want)<Math.abs(p-want)?c:p),sl=sbl*s,x2=PM+TW-130,x1=x2-sl,yb=tTop-45;
+  g+=`<g stroke="#111" stroke-width="2"><line x1="${x1}" y1="${yb}" x2="${x2}" y2="${yb}"/><line x1="${x1}" y1="${yb-9}" x2="${x1}" y2="${yb+9}"/><line x1="${x2}" y1="${yb-9}" x2="${x2}" y2="${yb+9}"/></g><text x="${(x1+x2)/2}" y="${yb-14}" text-anchor="middle" font-size="26" font-family="${AF}">${sbl} ft</text>`;
+  const list=(rows,x0,w0,start,head)=>{let s2=cell.hdr(x0,Y(start),w0,rh)+cell.t(x0+6,BL(start),head,fs,{b:1,c:'#fff'}),alt=0;rows.forEach((r,j)=>{const i=start+1+j;if(alt++%2)s2+=cell.gray(x0,Y(i),w0,rh);s2+=cell.t(x0+6,BL(i),esc(r[0]),fs)+cell.t(x0+w0-8,BL(i),af(r[1]),fs,{end:1})});return s2};
+  const tot=`Total Living Area${S.pages>1&&usedPages().length>1?' (all pages)':''} (rounded):`,tv=Math.round(totalLiv())+' ft²';
+  if(job.split){g+=list(t.liv,PM,lw,0,'Living Area')+list(t.non,rx,RW,0,'Nonliving Area');
+    g+=cell.hdr(PM,Y(n-1),TW,rh)+cell.t(PM+6,BL(n-1),tot,fs,{b:1,c:'#fff'})+cell.t(PM+TW-8,BL(n-1),tv,fs,{b:1,c:'#fff',end:1});
+    g+=`<text x="${PM+TW}" y="${(tTop+tH+26).toFixed(1)}" text-anchor="end" font-size="${fs*.8}" fill="#666" font-family="${AF}">Area calculations: see following page${t.calc.length>Math.floor((PH-PM-60-(PM+70))/34)-1?'s':''}</text>`}
+  else{g+=list(t.liv,PM,lw,0,'Living Area')+list(t.non,PM,lw,t.liv.length+1,'Nonliving Area');
+    g+=cell.hdr(PM,Y(n-1),lw,rh)+cell.t(PM+6,BL(n-1),tot,fs,{b:1,c:'#fff'})+cell.t(rx-8,BL(n-1),tv,fs,{b:1,c:'#fff',end:1});
+    g+=calcRows(t.calc,rx,RW,tTop,rh,fs,'Area Calculation')}
+  g+=`<rect x="${PM}" y="${tTop}" width="${TW}" height="${tH}" fill="none" stroke="#000" stroke-width="2"/><line x1="${rx}" y1="${tTop}" x2="${rx}" y2="${job.split?Y(n-1):tTop+tH}" stroke="#000" stroke-width="2"/>`;
+  return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}" viewBox="0 0 ${PW} ${PH}">${g}</svg>`}}
+const usedPages=()=>Array.from({length:S.pages},(_,i)=>i).filter(i=>S.areas.some(a=>!a.hid&&(a.pg||0)===i));
+function rasterize(k,job,pi,pn){return new Promise((res,rej)=>{const P=buildPage(job,pi,pn);
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=PW*k;c.height=PH*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);res(c)};
+  img.onerror=()=>rej(new Error('Export failed to render'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(P.svg)})}
+const loadPdfLib=()=>window.jspdf?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=()=>rej(new Error('Could not load the PDF library'));document.head.appendChild(s)});
+$('#bPng').onclick=async()=>{const J=planPages();if(!J.length){toast('Nothing to export yet');return}
+  try{for(let i=0;i<J.length;i++){const c=await rasterize(1,J[i],i,J.length),bl=await new Promise(r=>c.toBlob(r,'image/png'));await give(J.length>1?fname('png').replace(/\.png$/,` p${i+1}.png`):fname('png'),bl,c.toDataURL('image/png'))}}catch(e){toast(e.message)}};
+$('#bPdf').onclick=async()=>{const btn=$('#bPdf');btn.disabled=true;btn.textContent='Building…';
+  try{const J=planPages();if(!J.length)throw new Error('Nothing to export yet');await loadPdfLib();const doc=new window.jspdf.jsPDF({unit:'pt',format:'letter'});let first='';
+    for(let i=0;i<J.length;i++){const c=await rasterize(1.5,J[i],i,J.length),u=c.toDataURL('image/png');if(!i)first=u;if(i)doc.addPage('letter');doc.addImage(u,'PNG',0,0,612,792,undefined,'FAST')}
+    await give(fname('pdf'),doc.output('arraybuffer'),first)}catch(e){toast(e.message)}
+  btn.disabled=false;btn.textContent='Export PDF'};
+
+/* ---------- my labels & symbols (library kept in this browser) ---------- */
+const LKEY='sas-sketch-lib';let LIB={labels:[],syms:[]};
+const normLib=j=>({labels:Array.isArray(j&&j.labels)?j.labels.filter(x=>typeof x==='string'&&x.trim()):[],syms:Array.isArray(j&&j.syms)?j.syms.filter(x=>x&&typeof x.n==='string'&&x.k&&(x.k!=='cust'||Array.isArray(x.sh))):[]});
+function setLib(j){LIB=normLib(j)}
+try{setLib(JSON.parse(localStorage.getItem(LKEY)))}catch(e){}
+const saveLib=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LIB))}catch(e){toast('This browser would not save your library')}};
+function symIcon(y){if(y.k==='cust'){const bw=y.bw||1,bh=y.bh||1,sc=Math.min(38/bw,22/bh);return `<svg viewBox="-22 -13 44 26">${y.wall?'<line x1="-22" y1="0" x2="22" y2="0" stroke="currentColor" stroke-width="2"/>':''}${symSVG({...y,x:0,y:0,a:0,w:bw,side:1,h:1},{s:sc,ox:0,oy:0},{wall:2}).replace(/var\(--wall\)/g,'currentColor')}</svg>`}
+  const z={k:y.k,x:0,y:0,a:0,w:y.k==='gar'?6:/slide|door2|bif2/.test(y.k)?4:2.6,side:-1,h:y.h||-1};return `<svg viewBox="-22 -18 44 26"><line x1="-22" y1="0" x2="22" y2="0" stroke="currentColor" stroke-width="2"/>${symSVG(z,{s:7,ox:0,oy:0},{wall:2}).replace(/var\(--wall\)/g,'currentColor')}</svg>`}
+function palettes(){
+  const flat=t=>t.replace(/\n/g,' '),items=[...LABELS.map((t,i)=>({t,i,m:0})),...LIB.labels.map((t,i)=>({t,i,m:1}))].sort((a,b)=>flat(a.t).localeCompare(flat(b.t),undefined,{sensitivity:'base'}));
+  $('#labPal').innerHTML=items.map(x=>x.m?`<div class="mi"><button data-ml="${x.i}">${esc(flat(x.t))}</button><button class="rm" data-mlx="${x.i}" aria-label="Remove ${esc(flat(x.t))}">×</button></div>`:`<button data-l="${x.i}">${esc(flat(x.t))}</button>`).join('');
+  $('#labCount').textContent=items.length+' labels';
+  $('#mySymPal').innerHTML=LIB.syms.map((y,i)=>`<div class="mi"><button data-ms="${i}">${symIcon(y)}${esc(y.n)}</button>${y.k==='cust'?`<button class="rm" data-mse="${i}">Edit</button>`:''}<button class="rm" data-msx="${i}" aria-label="Remove ${esc(y.n)}">×</button></div>`).join('');
+  $('#mySymNote').textContent=LIB.syms.length?'Click × twice to remove one.':'Draw your own (fireplace, stairs, water heater…), or select a door you placed and save its size here.'}
+const twice=(b,fn)=>{if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Remove?';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='×'}},2500);return}fn()};
+$('#bKeepLab').onclick=()=>{const t=$('#custom').value.trim();if(!t){toast('Type a label first');$('#custom').focus();return}const flat=x=>x.replace(/\n/g,' ').toLowerCase();if([...LABELS,...LIB.labels].some(x=>flat(x)===flat(t))){toast(`“${t}” is already in the list`);return}LIB.labels.push(t);saveLib();palettes();$('#custom').value='';toast(`“${t}” added to Room labels`)};
+$('#labPal').onclick=e=>{const bl=e.target.closest('[data-l]');if(bl){armLab(+bl.dataset.l);return}const x=e.target.closest('[data-mlx]');if(x){twice(x,()=>{LIB.labels.splice(+x.dataset.mlx,1);saveLib();palettes()});return}const b=e.target.closest('[data-ml]');if(b){const i=+b.dataset.ml;select(null);setMode('lab',{t:LIB.labels[i],mli:i})}};
+$('#mySymPal').onclick=e=>{const x=e.target.closest('[data-msx]');if(x){twice(x,()=>{LIB.syms.splice(+x.dataset.msx,1);saveLib();palettes()});return}
+  const ed=e.target.closest('[data-mse]');if(ed){openEd(+ed.dataset.mse);return}
+  const b=e.target.closest('[data-ms]');if(!b)return;const i=+b.dataset.ms,y=LIB.syms[i];select(null);
+  if(y.k==='cust')setMode('sym',{n:y.n,k:'cust',w:y.bw,bw:y.bw,bh:y.bh,sh:y.sh,wall:!!y.wall,h:1,mi:i});else setMode('sym',{n:y.n,k:y.k,w:y.w,h:y.h||-1,mi:i})};
+$('#ySaveLib').onclick=()=>{if(!sel||sel.k!=='sym')return;const y=sel.o,b=SYMS.find(x=>x[1]===y.k&&(x[3]||-1)===(y.h||-1))||SYMS.find(x=>x[1]===y.k),f=Math.floor(y.w+1e-6),i=Math.round((y.w-f)*12),n=$('#yName').value.trim()||`${b?b[0].replace(/\s*\d+'$/,''):'Symbol'} ${f}'${i?i+'"':''}`;
+  LIB.syms.push({id:uid('m'),n,k:y.k,w:y.w,h:y.h||-1});saveLib();palettes();$('#yName').value='';toast(`“${n}” saved to My symbols`)};
+$('#bLibOut').onclick=()=>give('Sketch library.json',JSON.stringify({sketchLibrary:1,labels:LIB.labels,syms:LIB.syms},null,1));
+$('#bLibIn').onclick=()=>$('#libIn').click();
+$('#libIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j||!(j.labels||j.syms))throw 0;const inc=normLib(j);
+    let nl=0,ns=0;for(const l of inc.labels)if(!LIB.labels.includes(l)){LIB.labels.push(l);nl++}for(const y of inc.syms){const k=LIB.syms.findIndex(z=>z.id&&z.id===y.id);if(k>=0)LIB.syms[k]=y;else{LIB.syms.push(y);ns++}}
+    saveLib();palettes();toast(`Library loaded: ${nl} new labels, ${ns} new symbols`)}catch(err){toast('That file is not a sketch library')}};
+/* symbol editor */
+let ED=null;
+function openEd(i){const d=i!=null?LIB.syms[i]:null;ED={i,t:'l',sh:d?JSON.parse(JSON.stringify(d.sh)):[],cur:null};$('#eN').value=d?d.n:'';$('#eW').value=d?nf(d.bw):'5';$('#eH').value=d?nf(d.bh):'3';$('#eK').value=d&&d.wall?'wall':'free';
+  for(const x of $('#eT').children)x.classList.toggle('on',x.dataset.t==='l');$('#symEd').classList.add('show');requestAnimationFrame(edDraw);setTimeout(()=>$('#eN').focus(),50)}
+function edDims(){const W=Math.max(.5,parseLen($('#eW').value.trim())||5),H=Math.max(.5,parseLen($('#eH').value.trim())||3),c=$('#eCv'),cw=c.clientWidth||600,ch=c.clientHeight||340;return {W,H,s:Math.min((cw-50)/W,(ch-50)/H),ox:cw/2,oy:ch/2,cw,ch}}
+function edDraw(){if(!ED)return;const D=edDims(),c=$('#eCv'),X=x=>D.ox+x*D.s,Y=y=>D.oy+y*D.s;c.setAttribute('viewBox',`0 0 ${D.cw} ${D.ch}`);let h='';
+  const g=D.s*.25>=7?.25:D.s*.5>=7?.5:1,x0=Math.ceil(-D.ox/D.s/g)*g,y0=Math.ceil(-D.oy/D.s/g)*g;
+  for(let x=x0;X(x)<=D.cw;x+=g)h+=`<line x1="${X(x).toFixed(1)}" y1="0" x2="${X(x).toFixed(1)}" y2="${D.ch}" stroke="var(--g${Math.abs(x-Math.round(x))<1e-6?2:1})"/>`;
+  for(let y=y0;Y(y)<=D.ch;y+=g)h+=`<line x1="0" y1="${Y(y).toFixed(1)}" x2="${D.cw}" y2="${Y(y).toFixed(1)}" stroke="var(--g${Math.abs(y-Math.round(y))<1e-6?2:1})"/>`;
+  if($('#eK').value==='wall')h+=`<rect x="0" y="${Y(-.25)}" width="${D.cw}" height="${.5*D.s}" fill="var(--mut)" opacity=".2"/>`;
+  h+=`<rect x="${X(-D.W/2)}" y="${Y(-D.H/2)}" width="${D.W*D.s}" height="${D.H*D.s}" fill="none" stroke="var(--acc)" stroke-dasharray="6 4"/>`;
+  h+=symSVG({k:'cust',x:0,y:0,a:0,w:D.W,bw:D.W,bh:D.H,sh:[...ED.sh,...(ED.cur?[ED.cur]:[])],side:1,h:1},{s:D.s,ox:D.ox,oy:D.oy},{wall:2}).replace('stroke-width="1.4"','stroke-width="2.2"');
+  h+=`<text x="${X(-D.W/2)}" y="${Y(-D.H/2)-8}" font-size="12" fill="var(--mut)">${nf(D.W)} × ${nf(D.H)} ft</text>`;c.innerHTML=h}
+const eP=e=>{const r=$('#eCv').getBoundingClientRect(),D=edDims(),q=v=>Math.round(v*4)/4;return [q((e.clientX-r.left-D.ox)/D.s),q((e.clientY-r.top-D.oy)/D.s)]};
+$('#eCv').addEventListener('pointerdown',e=>{if(!ED)return;e.currentTarget.setPointerCapture(e.pointerId);const p=eP(e);ED.cur={t:ED.t,x1:p[0],y1:p[1],x2:p[0],y2:p[1]};edDraw()});
+$('#eCv').addEventListener('pointermove',e=>{if(!ED||!ED.cur)return;const p=eP(e);ED.cur.x2=p[0];ED.cur.y2=p[1];edDraw()});
+$('#eCv').addEventListener('pointerup',()=>{if(ED&&ED.cur){const c=ED.cur;if(c.x1!==c.x2||c.y1!==c.y2)ED.sh.push(c);ED.cur=null;edDraw()}});
+$('#eT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;ED.t=b.dataset.t;for(const x of $('#eT').children)x.classList.toggle('on',x===b)};
+$('#eUndo').onclick=()=>{if(ED){ED.sh.pop();edDraw()}};$('#eClr').onclick=()=>{if(ED){ED.sh=[];edDraw()}};
+for(const id of ['#eW','#eH'])$(id).addEventListener('input',edDraw);$('#eK').addEventListener('change',edDraw);
+$('#eCancel').onclick=()=>{$('#symEd').classList.remove('show');ED=null};
+$('#eSave').onclick=()=>{const n=$('#eN').value.trim(),D=edDims();if(!n){toast('Give the symbol a name');$('#eN').focus();return}if(!ED.sh.length){toast('Draw at least one line first');return}
+  const def={id:ED.i!=null?LIB.syms[ED.i].id:uid('m'),n,k:'cust',wall:$('#eK').value==='wall',bw:D.W,bh:D.H,sh:ED.sh};if(ED.i!=null)LIB.syms[ED.i]=def;else LIB.syms.push(def);
+  saveLib();palettes();$('#symEd').classList.remove('show');ED=null;toast(`“${n}” saved to My symbols — click it to place`)};
+$('#bDrawSym').onclick=()=>openEd(null);
+palettes();
+
+/* ---------- boot ---------- */
+// always start blank; keep settings and company, offer the previous sketch back
+{const prev=load();S=norm({meta:{...SAMPLE.meta,company:prev.meta.company},opts:{...prev.opts},areas:[],labels:[],syms:[]});
+ if(prev.areas.length&&!prev.sample){try{localStorage.setItem(KEY+'-prev',JSON.stringify(prev))}catch(e){}}
+ let last=null;try{last=JSON.parse(localStorage.getItem(KEY+'-prev'))}catch(e){}
+ if(last&&last.areas&&last.areas.length){const b=$('#bLast');b.hidden=false;b.onclick=()=>{snap();S=norm(last);cur=0;sel=null;draft=null;b.hidden=true;done();fit();toast('Last sketch reopened')}}
+ persist();V={s:12,ox:0,oy:0};requestAnimationFrame(()=>{V.ox=cv.clientWidth/2-20*V.s;V.oy=(cv.clientHeight-60)/2-15*V.s;render()})}
+const ro=new ResizeObserver(()=>render());ro.observe(cv);
+panel();
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
+}
+</script>
+</body>
+</html>
